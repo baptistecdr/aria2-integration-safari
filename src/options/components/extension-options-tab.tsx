@@ -2,9 +2,9 @@ import { useId, useState } from "react";
 import { Alert, Button, Col, Form } from "react-bootstrap";
 import { ExtensionOptions } from "@/domain/extension-options";
 import Theme from "@/domain/theme";
-import { AlertProps } from "@/options/models/alert-props";
 import { applyExtensionOptionsFormValues, type ExtensionOptionsFormValues, toExtensionOptionsFormValues } from "@/options/models/extension-options-form";
 import i18n from "@/platform/i18n";
+import { AlertProps } from "@/shared/ui/alert-props";
 import { useExtensionOptions } from "@/shared/ui/extension-options-provider";
 import { useFormValues } from "@/shared/ui/use-form-values";
 
@@ -56,31 +56,29 @@ function ExtensionOptionsForm({ options, alertProps, onCloseAlert, onSave }: Ext
     <Form className="row p-3">
       {alertProps.show && (
         <Col xs={12} sm={12}>
-          <Alert variant={alertProps.variant} className="mb-3" onClose={onCloseAlert} dismissible>
+          <Alert variant={alertProps.variant} className="mb-3" onClose={onCloseAlert} closeLabel={i18n("alertClose")} dismissible>
             {alertProps.message}
           </Alert>
         </Col>
       )}
 
       <Col xs={12} sm={12} className="mb-3">
-        <Form.Group controlId="form-theme">
-          <Form.Label>{i18n("extensionOptionsTheme")}</Form.Label>
-          <Form.Group controlId="form-group-theme">
-            {themes.map(({ theme, label, id }) => (
-              <Form.Check
-                key={theme}
-                inline
-                label={label}
-                name="group-theme"
-                type="radio"
-                id={id}
-                value={theme}
-                checked={values.theme === theme}
-                onChange={(e) => set("theme", e.target.value as Theme)}
-              />
-            ))}
-          </Form.Group>
-        </Form.Group>
+        <fieldset>
+          <legend className="form-label fs-6">{i18n("extensionOptionsTheme")}</legend>
+          {themes.map(({ theme, label, id }) => (
+            <Form.Check
+              key={theme}
+              inline
+              label={label}
+              name="group-theme"
+              type="radio"
+              id={id}
+              value={theme}
+              checked={values.theme === theme}
+              onChange={(e) => set("theme", e.target.value as Theme)}
+            />
+          ))}
+        </fieldset>
       </Col>
 
       <Col xs={12} sm={12} className="mb-3">

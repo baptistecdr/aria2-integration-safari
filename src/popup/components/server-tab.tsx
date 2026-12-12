@@ -1,6 +1,6 @@
 import { filesize } from "filesize";
-import { useCallback, useMemo, useState } from "react";
-import { Button, Col, Container, Row } from "react-bootstrap";
+import { useCallback, useId, useMemo, useState } from "react";
+import { Alert, Button, Col, Container, Row } from "react-bootstrap";
 import type { Server } from "@/domain/server";
 import i18n from "@/platform/i18n";
 import ServerAddTasks from "@/popup/components/server-add-tasks";
@@ -12,6 +12,7 @@ import { LoadingSpinner } from "@/popup/components/loading-spinner";
 import { useAria2Tasks } from "@/popup/hooks/use-aria2-tasks";
 import { createAria2Client } from "@/services/aria2-client";
 import { runLoggingErrors } from "@/services/run-logging-errors";
+import { AlertProps } from "@/shared/ui/alert-props";
 
 const FILESIZE_BASE = { base: 2 } as const;
 
@@ -26,8 +27,18 @@ function ServerTab({ server }: Props) {
   const aria2 = useMemo(() => createAria2Client({ secure, host, port, path, secret }), [secure, host, port, path, secret]);
   const { loading, failed, globalStat, tasks } = useAria2Tasks(aria2);
   const [showAddTask, setShowAddTask] = useState(false);
+  // The outcome of the last action, announced to screen readers: the errors would otherwise only be logged.
+  const [notice, setNotice] = useState(AlertProps.none());
+  const addTasksId = useId();
 
-  const onClickPurge = () => runLoggingErrors(() => aria2.purgeDownloadResult());
+  const onActionError = useCallback(() => setNotice(AlertProps.error(i18n("serverActionError"))), []);
+
+  // Purging only clears finished downloads from aria2's list, which it forgets on restart anyway: no confirmation.
+  const onClickPurge = async () => {
+    if (!(await runLoggingErrors(() => aria2.purgeDownloadResult()))) {
+      onActionError();
+    }
+  };
 
   const toggleAddTask = useCallback(() => {
     setShowAddTask((prev) => !prev);
@@ -43,11 +54,13 @@ function ServerTab({ server }: Props) {
     <Container fluid>
       <Row>
         <Col xs={6} className="align-self-baseline text-start stats">
-          <i className="bi-arrow-down" /> {filesize(globalStat.downloadSpeed, FILESIZE_BASE)}/s - <i className="bi-arrow-up" />{" "}
-          {filesize(globalStat.uploadSpeed, FILESIZE_BASE)}/s
+          <i className="bi-arrow-down" aria-hidden="true" />
+          <span className="visually-hidden">{i18n("statsDownloadSpeed")}</span> {filesize(globalStat.downloadSpeed, FILESIZE_BASE)}/s -{" "}
+          <i className="bi-arrow-up" aria-hidden="true" />
+          <span className="visually-hidden">{i18n("statsUploadSpeed")}</span> {filesize(globalStat.uploadSpeed, FILESIZE_BASE)}/s
         </Col>
         <Col xs={6} className="align-self-baseline text-end">
-          <Button variant="primary" size="sm" className="btn-left" onClick={toggleAddTask}>
+          <Button variant="primary" size="sm" className="btn-left" onClick={toggleAddTask} aria-expanded={showAddTask} aria-controls={addTasksId}>
             {showAddTask ? i18n("serverCancel") : i18n("serverAdd")}
           </Button>
           <Button variant="danger" size="sm" className="btn-right" onClick={onClickPurge}>
@@ -58,15 +71,22 @@ function ServerTab({ server }: Props) {
           <hr className="mt-2 mb-2" />
         </Col>
       </Row>
-      {showAddTask && <ServerAddTasks aria2={aria2} server={server} />}
-      {showTaskList && tasks.length === 0 && (
+      {notice.show && (
         <Row>
           <Col xs={12}>
-            <em>{failed ? i18n("serverError") : i18n("serverNoTasks")}</em>
+            <Alert variant={notice.variant} className="py-2 small alert-compact" onClose={() => setNotice(AlertProps.none())} closeLabel={i18n("alertClose")} dismissible>
+              {notice.message}
+            </Alert>
           </Col>
         </Row>
       )}
-      {showTaskList && tasks.map((task) => <ServerTask key={task.gid} server={server} aria2={aria2} task={task} />)}
+      <div id={addTasksId}>{showAddTask && <ServerAddTasks aria2={aria2} server={server} onNotice={setNotice} />}</div>
+      {showTaskList && tasks.length === 0 && (
+        <Row>
+          <Col xs={12}>{failed ? <em role="alert">{i18n("serverError")}</em> : <em>{i18n("serverNoTasks")}</em>}</Col>
+        </Row>
+      )}
+      {showTaskList && tasks.map((task) => <ServerTask key={task.gid} server={server} aria2={aria2} task={task} onActionError={onActionError} />)}
     </Container>
   );
 }

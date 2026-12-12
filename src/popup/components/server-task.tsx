@@ -1,7 +1,6 @@
 import { filesize } from "filesize";
 import { Duration } from "luxon";
-import { useId } from "react";
-import { Col, OverlayTrigger, Row, Tooltip } from "react-bootstrap";
+import { Col, Row } from "react-bootstrap";
 import type { Server } from "@/domain/server";
 import { Task, TaskStatus } from "@/domain/task";
 import i18n, { getUILanguage, type MessageKey } from "@/platform/i18n";
@@ -12,6 +11,7 @@ interface Props {
   server: Server;
   aria2: Aria2Client;
   task: Task;
+  onActionError: () => void;
 }
 
 const FILESIZE_BASE = { base: 2 } as const;
@@ -34,7 +34,7 @@ function formatETA(seconds: number): string {
   return duration.toISOTime()?.replace(/\.\d{3}$/, "") ?? "";
 }
 
-function ServerTask({ server, aria2, task }: Props) {
+function ServerTask({ server, aria2, task, onActionError }: Props) {
   const filename = Task.filename(task);
 
   const progressPercent = task.totalLength > 0 ? Math.round((task.completedLength * 100) / task.totalLength) : 0;
@@ -55,24 +55,18 @@ function ServerTask({ server, aria2, task }: Props) {
 
   const eta = task.downloadSpeed !== 0 ? formatETA((task.totalLength - task.completedLength) / task.downloadSpeed) : "∞";
 
-  const progressTextColor = progressPercent <= PROGRESS_TEXT_COLOR_THRESHOLD ? "inherit" : "white";
+  const progressVariant = getProgressVariant();
+  // Over the bar, the text needs a color that contrasts with it: white is too light on the yellow of a paused task.
+  const progressTextColorOverBar = progressVariant === "warning" ? "black" : "white";
+  const progressTextColor = progressPercent <= PROGRESS_TEXT_COLOR_THRESHOLD ? "inherit" : progressTextColorOverBar;
 
   return (
     <Row className="mt-2 gx-0 ps-2 pe-2 small">
       <Col xs={9}>
         <Row>
-          <Col xs={12} sm={12} className="align-self-start text-start text-truncate fw-bold">
-            <OverlayTrigger
-              key="bottom"
-              placement="top"
-              overlay={
-                <Tooltip id={useId()}>
-                  <small>{filename}</small>
-                </Tooltip>
-              }
-            >
-              <span>{filename}</span>
-            </OverlayTrigger>
+          {/* The whole name wraps rather than being cut off: a tooltip with the rest could not be read without a mouse. */}
+          <Col xs={12} sm={12} className="align-self-start text-start text-break fw-bold">
+            {filename}
           </Col>
           <Col xs={12} sm={12} className="align-self-start ps-4 text-start">
             {status}, {filesize(task.completedLength, FILESIZE_BASE)} / {filesize(task.totalLength, FILESIZE_BASE)}
@@ -80,26 +74,30 @@ function ServerTask({ server, aria2, task }: Props) {
           </Col>
           {Task.isActive(task) && (
             <Col xs={12} sm={12} className="align-self-start ps-4 text-start">
-              {task.connections} {i18n("taskConnections")}, <i className="bi-arrow-down" /> {filesize(task.downloadSpeed, FILESIZE_BASE)}/s -{" "}
-              <i className="bi-arrow-up" /> {filesize(task.uploadSpeed, FILESIZE_BASE)}/s
+              {task.connections} {i18n("taskConnections")}, <i className="bi-arrow-down" aria-hidden="true" />
+              <span className="visually-hidden">{i18n("statsDownloadSpeed")}</span> {filesize(task.downloadSpeed, FILESIZE_BASE)}/s -{" "}
+              <i className="bi-arrow-up" aria-hidden="true" />
+              <span className="visually-hidden">{i18n("statsUploadSpeed")}</span> {filesize(task.uploadSpeed, FILESIZE_BASE)}/s
             </Col>
           )}
         </Row>
       </Col>
       <Col xs={3} sm={3} className="align-self-start text-end">
-        <ServerTaskManagement server={server} aria2={aria2} task={task} />
+        <ServerTaskManagement server={server} aria2={aria2} task={task} onError={onActionError} />
       </Col>
       <Col xs={12} sm={12}>
         <div className="progress position-relative">
           <div
-            className={`progress-bar bg-${getProgressVariant()}`}
+            className={`progress-bar bg-${progressVariant}`}
             role="progressbar"
             style={{ width: `${progressPercent}%` }}
-            aria-valuenow={progressPercent * 10}
+            aria-label={filename}
+            aria-valuenow={progressPercent}
             aria-valuemin={0}
-            aria-valuemax={1000}
+            aria-valuemax={100}
           />
-          <small className="justify-content-center d-flex position-absolute w-100" style={{ color: progressTextColor }}>
+          {/* The progress bar already gives the percentage to screen readers. */}
+          <small className="justify-content-center d-flex position-absolute w-100" style={{ color: progressTextColor }} aria-hidden="true">
             {progressPercent} %
           </small>
         </div>

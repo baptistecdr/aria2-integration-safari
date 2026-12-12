@@ -47,7 +47,7 @@ describe("ServerTask", () => {
   });
 
   it("renders active task correctly", () => {
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText("test-file.mp4")).toBeInTheDocument();
 
@@ -69,7 +69,7 @@ describe("ServerTask", () => {
     task.status = TaskStatus.Complete;
     task.completedLength = task.totalLength;
 
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText(/taskStatusComplete/)).toBeInTheDocument();
     expect(screen.queryByText(/∞/)).not.toBeInTheDocument(); // ETA isn't shown for completed tasks
@@ -82,7 +82,7 @@ describe("ServerTask", () => {
   it("renders paused task correctly", () => {
     task.status = TaskStatus.Paused;
 
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText(/taskStatusPaused/)).toBeInTheDocument();
     expect(screen.queryByText(/connections/i)).not.toBeInTheDocument(); // No connections shown for paused
@@ -94,7 +94,7 @@ describe("ServerTask", () => {
   it("renders error task correctly", () => {
     task.status = TaskStatus.Error;
 
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText(/taskStatusError/)).toBeInTheDocument();
 
@@ -105,7 +105,7 @@ describe("ServerTask", () => {
   it("shows infinite ETA when download speed is zero", () => {
     task.downloadSpeed = 0;
 
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText(/∞/)).toBeInTheDocument();
   });
@@ -114,8 +114,35 @@ describe("ServerTask", () => {
     // Set speed so that ETA is exactly 50 seconds
     task.downloadSpeed = (task.totalLength - task.completedLength) / 50;
 
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText(/00:00:50/)).toBeInTheDocument();
+  });
+
+  it("gives the progress bar the file name and percentage", () => {
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
+
+    const progressBar = screen.getByRole("progressbar", { name: "test-file.mp4" });
+    expect(progressBar).toHaveAttribute("aria-valuenow", "50");
+    expect(progressBar).toHaveAttribute("aria-valuemax", "100");
+  });
+
+  it.each([
+    [TaskStatus.Paused, "rgb(0, 0, 0)"],
+    [TaskStatus.Active, "rgb(255, 255, 255)"],
+  ])("writes the percentage of a %s task in the color %s over the bar", (status, color) => {
+    task.status = status;
+    task.completedLength = task.totalLength * 0.8;
+
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
+
+    expect(screen.getByText("80 %")).toHaveStyle({ color });
+  });
+
+  it("names the speeds for screen readers", () => {
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
+
+    expect(screen.getByText(/statsDownloadSpeed/)).toHaveClass("visually-hidden");
+    expect(screen.getByText(/statsUploadSpeed/)).toHaveClass("visually-hidden");
   });
 });

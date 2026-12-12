@@ -242,5 +242,75 @@
   },
   "toggleCaptureDownloadsNoServer": {
     "message": "没有可用的服务器来拦截下载."
+  },
+  "htmlLang": {
+    "message": "zh-CN"
+  },
+  "loading": {
+    "message": "加载中…"
+  },
+  "alertClose": {
+    "message": "关闭"
+  },
+  "statsDownloadSpeed": {
+    "message": "下载速度"
+  },
+  "statsUploadSpeed": {
+    "message": "上传速度"
+  },
+  "taskPause": {
+    "message": "暂停 $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "taskResume": {
+    "message": "继续 $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "taskRetry": {
+    "message": "重试 $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "taskDelete": {
+    "message": "删除 $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "serverActionError": {
+    "message": "服务器无法完成该操作。请检查连接。"
+  },
+  "serverOptionsDeleteConfirm": {
+    "message": "删除服务器 $SERVER$？",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "serverOptionsDeleteConfirmDetail": {
+    "message": "其连接设置和下载参数将被删除。此操作无法撤销。"
+  },
+  "serverOptionsShowSecret": {
+    "message": "显示密钥"
+  },
+  "serverOptionsAddServer": {
+    "message": "添加服务器"
+  },
+  "serverOptionsPortInvalidFeedback": {
+    "message": "请输入 0 到 49151 之间的端口。"
   }
 }
