@@ -242,5 +242,75 @@
   },
   "toggleCaptureDownloadsNoServer": {
     "message": "Aucun serveur disponible pour capturer les téléchargements."
+  },
+  "htmlLang": {
+    "message": "fr"
+  },
+  "loading": {
+    "message": "Chargement…"
+  },
+  "alertClose": {
+    "message": "Fermer"
+  },
+  "statsDownloadSpeed": {
+    "message": "Vitesse de téléchargement"
+  },
+  "statsUploadSpeed": {
+    "message": "Vitesse d'envoi"
+  },
+  "taskPause": {
+    "message": "Mettre en pause $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "taskResume": {
+    "message": "Reprendre $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "taskRetry": {
+    "message": "Réessayer $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "taskDelete": {
+    "message": "Supprimer $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "serverActionError": {
+    "message": "Le serveur n'a pas pu effectuer l'action. Vérifiez la connexion."
+  },
+  "serverOptionsDeleteConfirm": {
+    "message": "Supprimer le serveur $SERVER$ ?",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "serverOptionsDeleteConfirmDetail": {
+    "message": "Ses paramètres de connexion et de téléchargement seront supprimés. Cette action est irréversible."
+  },
+  "serverOptionsShowSecret": {
+    "message": "Afficher le secret"
+  },
+  "serverOptionsAddServer": {
+    "message": "Ajouter un serveur"
+  },
+  "serverOptionsPortInvalidFeedback": {
+    "message": "Saisissez un port entre 0 et 49151."
   }
 }

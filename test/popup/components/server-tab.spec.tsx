@@ -67,6 +67,36 @@ describe("ServerTab", () => {
     expect(client.purgeDownloadResult).toHaveBeenCalled();
   });
 
+  it("announces a purge the server could not complete", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(createAria2Client).mockReturnValue(fakeClient({ purgeDownloadResult: vi.fn().mockRejectedValue(new Error("Connection failed")) }));
+    render(<ServerTab server={server as any} />);
+    await waitFor(() => expect(screen.getByText(/Translated: serverNoTasks/)).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole("button", { name: "Translated: serverPurge" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Translated: serverActionError");
+  });
+
+  it("tells whether the add form is open", async () => {
+    render(<ServerTab server={server as any} />);
+    await waitFor(() => expect(screen.getByText(/Translated: serverNoTasks/)).toBeInTheDocument());
+    const addButton = screen.getByRole("button", { name: "Translated: serverAdd" });
+    expect(addButton).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(addButton);
+
+    expect(addButton).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("names the speeds for screen readers", async () => {
+    render(<ServerTab server={server as any} />);
+    await waitFor(() => expect(screen.getByText(/Translated: serverNoTasks/)).toBeInTheDocument());
+
+    expect(screen.getByText("Translated: statsDownloadSpeed")).toHaveClass("visually-hidden");
+    expect(screen.getByText("Translated: statsUploadSpeed")).toHaveClass("visually-hidden");
+  });
+
   it("shows the tasks of the server", async () => {
     vi.mocked(createAria2Client).mockReturnValue(fakeClient({ getTasks: vi.fn().mockResolvedValue([{ gid: "gid-1" }, { gid: "gid-2" }]) }));
 
@@ -82,7 +112,7 @@ describe("ServerTab", () => {
 
     render(<ServerTab server={server as any} />);
 
-    await waitFor(() => expect(screen.getByText(/Translated: serverError/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Translated: serverError"));
 
     expect(screen.queryByText(/Translated: serverNoTasks/)).not.toBeInTheDocument();
   });

@@ -1,0 +1,9 @@
+{
+  "id" : "d33cf705-a2d2-4618-ab1f-1c05f593f037",
+  "targets" : [
+    {
+      "id" : "76F8D652-4B5E-447E-82E4-E8530F4A527A",
+      "name" : "aria2-integration"
+    }
+  ]
+}

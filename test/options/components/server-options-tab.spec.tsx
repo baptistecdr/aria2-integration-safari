@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ExtensionOptions } from "@/domain/extension-options";
@@ -65,11 +65,13 @@ describe("ServerOptionsTab", () => {
     render(<ServerOptionsTab server={server} deleteServer={deleteServer} />);
 
     const passwordInput = screen.getByLabelText("serverOptionsSecret");
-    const toggleButton = passwordInput.nextElementSibling as HTMLElement;
+    const toggleButton = screen.getByRole("button", { name: "serverOptionsShowSecret" });
 
     expect(passwordInput).toHaveAttribute("type", "password");
+    expect(toggleButton).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(toggleButton);
     expect(passwordInput).toHaveAttribute("type", "text");
+    expect(toggleButton).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(toggleButton);
     expect(passwordInput).toHaveAttribute("type", "password");
   });
@@ -152,13 +154,53 @@ describe("ServerOptionsTab", () => {
     );
   });
 
-  it("calls deleteServer when delete button is clicked", async () => {
+  it("deletes the server once the deletion is confirmed", async () => {
     render(<ServerOptionsTab server={server} deleteServer={deleteServer} />);
 
-    const deleteButton = screen.getByText("serverOptionsDelete");
-    await userEvent.click(deleteButton);
+    await userEvent.click(screen.getByRole("button", { name: "serverOptionsDelete" }));
+    expect(deleteServer).not.toHaveBeenCalled();
+
+    const dialog = await screen.findByRole("dialog", { name: "serverOptionsDeleteConfirm" });
+    expect(dialog).toHaveAccessibleDescription("serverOptionsDeleteConfirmDetail");
+    await waitFor(() => expect(within(dialog).getByRole("button", { name: "serverCancel" })).toHaveFocus());
+    await userEvent.click(within(dialog).getByRole("button", { name: "serverOptionsDelete" }));
 
     expect(deleteServer).toHaveBeenCalledWith(server);
+  });
+
+  it("keeps the server when the deletion is cancelled", async () => {
+    render(<ServerOptionsTab server={server} deleteServer={deleteServer} />);
+    const deleteButton = screen.getByRole("button", { name: "serverOptionsDelete" });
+
+    await userEvent.click(deleteButton);
+    await userEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "serverCancel" }));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(deleteServer).not.toHaveBeenCalled();
+    expect(deleteButton).toHaveFocus();
+  });
+
+  it("names the invalid field, links its error and focuses it when the form is submitted", async () => {
+    render(<ServerOptionsTab server={server} deleteServer={deleteServer} />);
+    const hostInput = screen.getByLabelText("serverOptionsHost");
+    expect(hostInput).not.toHaveAttribute("aria-describedby");
+
+    await userEvent.clear(hostInput);
+    await userEvent.click(screen.getByRole("button", { name: "serverOptionsSave" }));
+
+    expect(updateExtensionOptions).not.toHaveBeenCalled();
+    expect(hostInput).toHaveFocus();
+    expect(hostInput).toHaveAttribute("aria-invalid", "true");
+    expect(hostInput).toHaveAccessibleDescription("serverOptionsInvalidFeedback");
+    expect(screen.getByLabelText("serverOptionsName")).toHaveAttribute("aria-invalid", "false");
+  });
+
+  it("groups the incognito fields under their legend", () => {
+    render(<ServerOptionsTab server={server} deleteServer={deleteServer} />);
+
+    const incognito = screen.getByRole("group", { name: "serverOptionsIncognitoMode" });
+
+    expect(within(incognito).getByLabelText("serverOptionsRpcParameters")).toHaveValue("split: 6");
   });
 
   it("serializes and deserializes RPC parameters correctly", async () => {

@@ -242,5 +242,75 @@
   },
   "toggleCaptureDownloadsNoServer": {
     "message": "No server available to capture downloads."
+  },
+  "htmlLang": {
+    "message": "en"
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "alertClose": {
+    "message": "Close"
+  },
+  "statsDownloadSpeed": {
+    "message": "Download speed"
+  },
+  "statsUploadSpeed": {
+    "message": "Upload speed"
+  },
+  "taskPause": {
+    "message": "Pause $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "taskResume": {
+    "message": "Resume $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "taskRetry": {
+    "message": "Retry $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "taskDelete": {
+    "message": "Delete $FILENAME$",
+    "placeholders": {
+      "filename": {
+        "content": "$1"
+      }
+    }
+  },
+  "serverActionError": {
+    "message": "The server could not complete the action. Check the connection."
+  },
+  "serverOptionsDeleteConfirm": {
+    "message": "Delete the server $SERVER$?",
+    "placeholders": {
+      "server": {
+        "content": "$1"
+      }
+    }
+  },
+  "serverOptionsDeleteConfirmDetail": {
+    "message": "Its connection settings and download parameters will be removed. This can't be undone."
+  },
+  "serverOptionsShowSecret": {
+    "message": "Show secret"
+  },
+  "serverOptionsAddServer": {
+    "message": "Add server"
+  },
+  "serverOptionsPortInvalidFeedback": {
+    "message": "Enter a port between 0 and 49151."
   }
 }

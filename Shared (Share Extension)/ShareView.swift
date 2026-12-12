@@ -169,6 +169,8 @@ struct ShareView: View {
             Image(systemName: systemImage)
                 .font(.system(size: 44))
                 .foregroundStyle(.secondary)
+                // Decorative: the title below says the same.
+                .accessibilityHidden(true)
             Text(title).font(.headline)
             if let detail {
                 Text(detail)

@@ -12,6 +12,7 @@ import { useCurrentTab } from "@/shared/ui/current-tab-provider";
 // slow (seconds per assertion) once certain other modules are also loaded in the same test file.
 const aria2 = { call: vi.fn(), multicall: vi.fn() } as unknown as Aria2Client;
 const server = Server.create({ uuid: "uuid", name: "TestServer" });
+const onNotice = vi.fn();
 
 vi.mock("@/services/capture", () => ({
   captureUrl: vi.fn(),
@@ -50,7 +51,7 @@ describe("ServerAddTasks", () => {
   });
 
   it("renders URL and File forms with correct labels", () => {
-    render(<ServerAddTasks aria2={aria2} server={server} />);
+    render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
 
     expect(screen.getByLabelText("addTaskAddUrls")).toBeInTheDocument();
     expect(screen.getByLabelText(FILE_INPUT_LABEL)).toBeInTheDocument();
@@ -63,12 +64,18 @@ describe("ServerAddTasks", () => {
     expect(screen.getAllByText(ADD_BUTTON_TEXT)).toHaveLength(2);
   });
 
+  it("moves focus to the URLs when it opens", () => {
+    render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
+
+    expect(screen.getByLabelText("addTaskAddUrls")).toHaveFocus();
+  });
+
   describe("URL Form Submission", () => {
     it("does nothing when submitting empty URL form", async () => {
       const user = userEvent.setup();
       vi.mocked(captureUrl).mockResolvedValue({});
 
-      render(<ServerAddTasks aria2={aria2} server={server} />);
+      render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
       const textarea = screen.getByPlaceholderText(URL_TEXTAREA_PLACEHOLDER);
       const submitButton = screen.getAllByText(ADD_BUTTON_TEXT)[0];
 
@@ -82,7 +89,7 @@ describe("ServerAddTasks", () => {
       const user = userEvent.setup();
       vi.mocked(captureUrl).mockResolvedValue({});
 
-      render(<ServerAddTasks aria2={aria2} server={server} />);
+      render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
       const textarea = screen.getByPlaceholderText(URL_TEXTAREA_PLACEHOLDER) as HTMLTextAreaElement;
       const submitButton = screen.getAllByText(ADD_BUTTON_TEXT)[0];
 
@@ -92,6 +99,7 @@ describe("ServerAddTasks", () => {
       await waitFor(() => {
         expect(captureUrl).toHaveBeenNthCalledWith(1, aria2, server, { url: "http://test1.com", incognito: false });
         expect(textarea.value).toBe("");
+        expect(onNotice).toHaveBeenCalledWith({ show: true, message: "addUrlSuccess:TestServer", variant: "success" });
       });
     });
 
@@ -99,7 +107,7 @@ describe("ServerAddTasks", () => {
       const user = userEvent.setup();
       vi.mocked(captureUrl).mockResolvedValue({});
 
-      render(<ServerAddTasks aria2={aria2} server={server} />);
+      render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
       const textarea = screen.getByPlaceholderText(URL_TEXTAREA_PLACEHOLDER) as HTMLTextAreaElement;
       const submitButton = screen.getAllByText(ADD_BUTTON_TEXT)[0];
 
@@ -120,7 +128,7 @@ describe("ServerAddTasks", () => {
       const user = userEvent.setup();
       vi.mocked(captureUrl).mockRejectedValue(new Error("Network error"));
 
-      render(<ServerAddTasks aria2={aria2} server={server} />);
+      render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
       const textarea = screen.getByPlaceholderText(URL_TEXTAREA_PLACEHOLDER);
       const submitButton = screen.getAllByText(ADD_BUTTON_TEXT)[0];
 
@@ -129,14 +137,27 @@ describe("ServerAddTasks", () => {
 
       await waitFor(() => {
         expect(consoleErrorSpy).toHaveBeenCalled();
+        expect(onNotice).toHaveBeenCalledWith({ show: true, message: "addUrlError:TestServer", variant: "danger" });
       });
+    });
+
+    it("skips the blank lines", async () => {
+      const user = userEvent.setup();
+      vi.mocked(captureUrl).mockResolvedValue({});
+
+      render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
+      await user.type(screen.getByPlaceholderText(URL_TEXTAREA_PLACEHOLDER), "http://test1.com\n\n");
+      await user.click(screen.getAllByText(ADD_BUTTON_TEXT)[0]);
+
+      await waitFor(() => expect(onNotice).toHaveBeenCalled());
+      expect(captureUrl).toHaveBeenCalledTimes(1);
     });
   });
 
   describe("File Form Submission", () => {
     it("does nothing when no files are selected", async () => {
       const user = userEvent.setup();
-      render(<ServerAddTasks aria2={aria2} server={server} />);
+      render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
       const submitButton = screen.getAllByText(ADD_BUTTON_TEXT)[1];
 
       await user.click(submitButton);
@@ -148,7 +169,7 @@ describe("ServerAddTasks", () => {
       const user = userEvent.setup();
       vi.mocked(captureTorrentFile).mockResolvedValue({});
 
-      render(<ServerAddTasks aria2={aria2} server={server} />);
+      render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
       const fileInput = screen.getByLabelText(FILE_INPUT_LABEL) as HTMLInputElement;
       const submitButton = screen.getAllByText(ADD_BUTTON_TEXT)[1];
       const file = createTestFile("test1.torrent");
@@ -158,6 +179,7 @@ describe("ServerAddTasks", () => {
 
       await waitFor(() => {
         expect(captureTorrentFile).toHaveBeenNthCalledWith(1, aria2, server, file, false);
+        expect(onNotice).toHaveBeenCalledWith({ show: true, message: "addFileSuccess:TestServer", variant: "success" });
       });
     });
 
@@ -165,7 +187,7 @@ describe("ServerAddTasks", () => {
       const user = userEvent.setup();
       vi.mocked(captureTorrentFile).mockResolvedValue({});
 
-      render(<ServerAddTasks aria2={aria2} server={server} />);
+      render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
       const fileInput = screen.getByLabelText(FILE_INPUT_LABEL) as HTMLInputElement;
       const submitButton = screen.getAllByText(ADD_BUTTON_TEXT)[1];
       const file1 = createTestFile("test1.torrent");
@@ -186,7 +208,7 @@ describe("ServerAddTasks", () => {
       const user = userEvent.setup();
       vi.mocked(captureTorrentFile).mockRejectedValue(new Error("File error"));
 
-      render(<ServerAddTasks aria2={aria2} server={server} />);
+      render(<ServerAddTasks aria2={aria2} server={server} onNotice={onNotice} />);
       const fileInput = screen.getByLabelText(FILE_INPUT_LABEL) as HTMLInputElement;
       const submitButton = screen.getAllByText(ADD_BUTTON_TEXT)[1];
       const file = createTestFile("test.torrent");
@@ -196,6 +218,7 @@ describe("ServerAddTasks", () => {
 
       await waitFor(() => {
         expect(consoleErrorSpy).toHaveBeenCalled();
+        expect(onNotice).toHaveBeenCalledWith({ show: true, message: "addFileError:TestServer", variant: "danger" });
       });
     });
   });
