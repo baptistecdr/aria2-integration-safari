@@ -1,7 +1,8 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Server } from "@/domain/server";
 import ServerTab from "@/popup/components/server-tab";
+import { POLL_INTERVAL_MS } from "@/popup/hooks/use-aria2-tasks";
 import { type Aria2Client, createAria2Client } from "@/services/aria2-client";
 
 vi.mock("@/shared/ui/extension-options-provider", () => ({
@@ -67,6 +68,52 @@ describe("ServerTab", () => {
     expect(client.purgeDownloadResult).toHaveBeenCalled();
   });
 
+  it("announces a purge the server could not complete", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(createAria2Client).mockReturnValue(fakeClient({ purgeDownloadResult: vi.fn().mockRejectedValue(new Error("Connection failed")) }));
+    render(<ServerTab server={server as any} />);
+    await waitFor(() => expect(screen.getByText(/Translated: serverNoTasks/)).toBeInTheDocument());
+
+    fireEvent.click(screen.getByRole("button", { name: "Translated: serverPurge" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Translated: serverActionError");
+  });
+
+  it("announces the same error again when another action fails", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(createAria2Client).mockReturnValue(fakeClient({ purgeDownloadResult: vi.fn().mockRejectedValue(new Error("Connection failed")) }));
+    render(<ServerTab server={server as any} />);
+    await waitFor(() => expect(screen.getByText(/Translated: serverNoTasks/)).toBeInTheDocument());
+    const purgeButton = screen.getByRole("button", { name: "Translated: serverPurge" });
+
+    fireEvent.click(purgeButton);
+    const firstAlert = await screen.findByRole("alert");
+    fireEvent.click(purgeButton);
+
+    // A new alert element is what makes screen readers announce it: the same element with the same text stays silent.
+    await waitFor(() => expect(screen.getByRole("alert")).not.toBe(firstAlert));
+    expect(screen.getByRole("alert")).toHaveTextContent("Translated: serverActionError");
+  });
+
+  it("tells whether the add form is open", async () => {
+    render(<ServerTab server={server as any} />);
+    await waitFor(() => expect(screen.getByText(/Translated: serverNoTasks/)).toBeInTheDocument());
+    const addButton = screen.getByRole("button", { name: "Translated: serverAdd" });
+    expect(addButton).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(addButton);
+
+    expect(addButton).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("names the speeds for screen readers", async () => {
+    render(<ServerTab server={server as any} />);
+    await waitFor(() => expect(screen.getByText(/Translated: serverNoTasks/)).toBeInTheDocument());
+
+    expect(screen.getByText("Translated: statsDownloadSpeed")).toHaveClass("visually-hidden");
+    expect(screen.getByText("Translated: statsUploadSpeed")).toHaveClass("visually-hidden");
+  });
+
   it("shows the tasks of the server", async () => {
     vi.mocked(createAria2Client).mockReturnValue(fakeClient({ getTasks: vi.fn().mockResolvedValue([{ gid: "gid-1" }, { gid: "gid-2" }]) }));
 
@@ -82,9 +129,33 @@ describe("ServerTab", () => {
 
     render(<ServerTab server={server as any} />);
 
-    await waitFor(() => expect(screen.getByText(/Translated: serverError/)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Translated: serverError"));
 
     expect(screen.queryByText(/Translated: serverNoTasks/)).not.toBeInTheDocument();
+  });
+
+  describe("when the server stops answering after the tasks were shown", () => {
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    it("shows only the error until the server answers again", async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      vi.spyOn(console, "error").mockImplementation(() => {});
+      const getGlobalStat = vi.fn().mockResolvedValueOnce(globalStat).mockRejectedValueOnce(new Error("Connection failed")).mockResolvedValue(globalStat);
+      vi.mocked(createAria2Client).mockReturnValue(fakeClient({ getGlobalStat, getTasks: vi.fn().mockResolvedValue([{ gid: "gid-1" }]) }));
+
+      render(<ServerTab server={server as any} />);
+      await waitFor(() => expect(screen.getByText("ServerTask gid-1")).toBeInTheDocument());
+
+      await vi.advanceTimersByTimeAsync(POLL_INTERVAL_MS);
+      await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Translated: serverError"));
+      expect(screen.queryByText("ServerTask gid-1")).not.toBeInTheDocument();
+
+      await vi.advanceTimersByTimeAsync(POLL_INTERVAL_MS);
+      await waitFor(() => expect(screen.getByText("ServerTask gid-1")).toBeInTheDocument());
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    });
   });
 
   describe("when the server is changed elsewhere while the popup is open", () => {

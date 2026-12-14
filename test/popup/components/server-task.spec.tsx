@@ -47,7 +47,7 @@ describe("ServerTask", () => {
   });
 
   it("renders active task correctly", () => {
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText("test-file.mp4")).toBeInTheDocument();
 
@@ -60,7 +60,7 @@ describe("ServerTask", () => {
     expect(screen.getByText(/976.56 KiB\/s/)).toBeInTheDocument(); // Download speed
     expect(screen.getByText(/9.77 KiB\/s/)).toBeInTheDocument(); // Upload speed
 
-    expect(screen.getByText("50 %")).toBeInTheDocument(); // Progress percentage
+    expect(screen.getByTestId("progress-label")).toHaveTextContent("50 %"); // Progress percentage
 
     expect(screen.getByTestId("task-management")).toBeInTheDocument();
   });
@@ -69,20 +69,20 @@ describe("ServerTask", () => {
     task.status = TaskStatus.Complete;
     task.completedLength = task.totalLength;
 
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText(/taskStatusComplete/)).toBeInTheDocument();
     expect(screen.queryByText(/∞/)).not.toBeInTheDocument(); // ETA isn't shown for completed tasks
 
     const progressBar = document.querySelector(".bg-success");
     expect(progressBar).toBeInTheDocument();
-    expect(screen.getByText("100 %")).toBeInTheDocument();
+    expect(screen.getByTestId("progress-label")).toHaveTextContent("100 %");
   });
 
   it("renders paused task correctly", () => {
     task.status = TaskStatus.Paused;
 
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText(/taskStatusPaused/)).toBeInTheDocument();
     expect(screen.queryByText(/connections/i)).not.toBeInTheDocument(); // No connections shown for paused
@@ -94,7 +94,7 @@ describe("ServerTask", () => {
   it("renders error task correctly", () => {
     task.status = TaskStatus.Error;
 
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText(/taskStatusError/)).toBeInTheDocument();
 
@@ -105,7 +105,7 @@ describe("ServerTask", () => {
   it("shows infinite ETA when download speed is zero", () => {
     task.downloadSpeed = 0;
 
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText(/∞/)).toBeInTheDocument();
   });
@@ -114,8 +114,48 @@ describe("ServerTask", () => {
     // Set speed so that ETA is exactly 50 seconds
     task.downloadSpeed = (task.totalLength - task.completedLength) / 50;
 
-    render(<ServerTask server={server} aria2={aria2} task={task} />);
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
 
     expect(screen.getByText(/00:00:50/)).toBeInTheDocument();
+  });
+
+  it("gives the progress bar the file name and percentage", () => {
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
+
+    const progressBar = screen.getByRole("progressbar", { name: "test-file.mp4" });
+    expect(progressBar).toHaveAttribute("aria-valuenow", "50");
+    expect(progressBar).toHaveAttribute("aria-valuemax", "100");
+  });
+
+  it.each([
+    [TaskStatus.Paused, "text-black"],
+    [TaskStatus.Active, "text-white"],
+  ])("writes the percentage of a %s task with %s over the bar", (status, colorClass) => {
+    task.status = status;
+    task.completedLength = task.totalLength * 0.8;
+
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
+
+    expect(screen.getByTestId("progress-label-over-bar")).toHaveClass(colorClass);
+  });
+
+  it.each([
+    [0, "inset(0px 100% 0px 0px)"],
+    [50, "inset(0px 50% 0px 0px)"],
+    [100, "inset(0px 0% 0px 0px)"],
+  ])("cuts each copy of the percentage off where the bar ends at %i %", (percent, clipPath) => {
+    task.completedLength = (task.totalLength * percent) / 100;
+
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
+
+    expect(screen.getByTestId("progress-label-over-bar").style.clipPath).toBe(clipPath);
+    expect(screen.getByTestId("progress-label").style.clipPath).toBe(`inset(0px 0px 0px ${percent}%)`);
+  });
+
+  it("names the speeds for screen readers", () => {
+    render(<ServerTask server={server} aria2={aria2} task={task} onActionError={vi.fn()} />);
+
+    expect(screen.getByText(/statsDownloadSpeed/)).toHaveClass("visually-hidden");
+    expect(screen.getByText(/statsUploadSpeed/)).toHaveClass("visually-hidden");
   });
 });
