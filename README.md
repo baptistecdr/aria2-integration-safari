@@ -42,30 +42,6 @@
   You can find your language
   code [here](https://src.chromium.org/viewvc/chrome/trunk/src/third_party/cld/languages/internal/languages.cc#l23).
 
-## Releases
-
-Run the [Release](.github/workflows/xcode-release.yml) workflow on GitHub and choose `major`, `minor` or `patch`. It sets
-the version, tags it, creates the GitHub release, and moves `main` to the next version. The project always has the version
-of the next patch release, so `patch` publishes it as is.
-
-Then run the [App Store](.github/workflows/app-store.yml) workflow with that version, once for each step. Each one handles
-both iOS and macOS:
-
-1. `preview` shows what would change on the App Store page, and changes nothing.
-2. `prepare` waits for the builds, creates the versions, and sends the texts, screenshots and review notes of `AppStore/`,
-   then checks that nothing is missing. It doesn't submit the versions.
-3. Try the TestFlight builds on the devices.
-4. `submit` sends the versions to App Review. Each one goes live as soon as it is approved.
-
-If one platform is already live or in review, `prepare` and `submit` leave it as is and only do the other one.
-
-`AppStore/` is the only copy to edit: what is changed in App Store Connect is replaced by `prepare`. Update
-`whats-new.txt` in each language before a release.
-
-The workflow needs an App Store Connect API key with the App Manager role, in three secrets of the repository:
-`ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_PRIVATE_KEY` (the content of the `.p8` file). On a Mac signed in with
-[`asc`](https://github.com/rorkai/App-Store-Connect-CLI), `scripts/app-store.sh preview x.y.z` does the same.
-
 ## Bugs and feature requests
 
 Have a bug or a feature request? Please first search for existing and closed issues. If your problem or idea is not
