@@ -1,0 +1,32 @@
+1. PURPOSE AND AUDIENCE
+Aria2 Integration is for anyone, person or company, who runs Aria2, a free and open source download manager, on their own computer or server. It is not restricted to a company or a group. Aria2 has no graphical interface of its own: the app adds one to Safari, to send links and torrent files to the user's Aria2 server, then follow and control the downloads. It does not download the files itself.
+
+2. SETUP AND MAIN FEATURES
+No login or account is needed, but the app needs an Aria2 server.
+Start Aria2 on a computer:
+- Install it from https://github.com/aria2/aria2
+- Run: aria2c --enable-rpc=true --rpc-secret=<your secret> --rpc-allow-origin-all=true --rpc-listen-all=true --rpc-listen-port=6800
+Turn on the extension:
+- On iPhone and iPad, in the Settings app, open the extensions of Safari, turn on Aria2 Integration and allow it on all websites. The device must be on the same network as the computer.
+- On the Mac, open Aria2 Integration, click the button to open the settings of Safari, and turn on the extension.
+Add the server:
+- In the settings of the extension, tap Add server.
+- Enter a name, the host (localhost on the same Mac, or the IP address of the computer), port 6800, path /jsonrpc and the secret chosen above, then save.
+Then try the features:
+- Open the extension from Safari, tap Add, paste a link to a file and confirm. The download appears in the list, with its progress and speed.
+- Pause, resume or delete it with its buttons. Purge clears the finished downloads from the list.
+- In any app, share a link or a .torrent file, choose Aria2 Integration, then Send.
+- On the Mac only, right-click a link in Safari and choose Download with Aria2.
+Permissions: access to websites (reads the link chosen by the user, and the cookies of its site so that downloads that need a session work), and local network (reaches the user's server).
+
+3. EXTERNAL SERVICES
+None from us or third parties. The app only connects to the Aria2 servers that the user adds, and to the site of a torrent link to read the torrent file. Links, and the cookies needed to download them, are only sent to the server chosen by the user. There is no server of ours, analytics, ads, authentication, payment or AI service.
+
+4. REGIONS
+The app works the same in all regions. The extension is available in English, French and Chinese.
+
+5. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
+Not applicable. The app contains no protected third-party material. It offers no files, links, catalog or search: the user provides every link and file.
+
+6. IN-APP PURCHASE
+None. The app is free, and all its features are included.

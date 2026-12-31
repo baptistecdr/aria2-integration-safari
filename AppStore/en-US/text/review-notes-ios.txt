@@ -1,3 +1,0 @@
-- Install aria2 (https://github.com/aria2/aria2)
-- Run with aria2c --enable-rpc=true --rpc-secret=<your secret> --rpc-allow-origin-all=true --rpc-listen-all=true --rpc-listen-port=6800
-- Add a server in the extension

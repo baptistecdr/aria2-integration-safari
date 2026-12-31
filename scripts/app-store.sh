@@ -39,13 +39,6 @@ screenshots_of() {
   esac
 }
 
-review_notes_of() {
-  case "$1" in
-    IOS) echo "AppStore/en-US/text/review-notes-ios.txt" ;;
-    MAC_OS) echo "AppStore/en-US/text/review-notes-macos.txt" ;;
-  esac
-}
-
 # $1: the platform
 read_versions() {
   mkdir -p "$work/$1"
@@ -108,7 +101,7 @@ write_metadata() {
       '$ARGS.named | map_values(sub("\\s+$"; ""))' > "$dir/version/$2/$locale.json"
   done
   # The contact details aren't here: App Store Connect copies them from the previous version
-  jq -n --rawfile notes "$(review_notes_of "$1")" \
+  jq -n --rawfile notes AppStore/en-US/text/review-notes.txt \
     '$ARGS.named | map_values(sub("\\s+$"; ""))' > "$work/$1/review.json"
 }
 
