@@ -1,0 +1,23 @@
+- Install aria2 (https://github.com/aria2/aria2)
+- Run with aria2c --enable-rpc=true --rpc-secret=<your secret> --rpc-allow-origin-all=true --rpc-listen-all=true --rpc-listen-port=6800
+- Add a server in the extension
+--------------------------------------------------
+1. Is your app restricted to users who are part of a single company? This may include users of the company's partners, employees, and contractors.
+- The app is not restricted to users being part of a single company or anything else.
+
+2. Is your app designed for use by a limited or specific group of companies? 
+- It is not designed for a specifc/limited group of companies. Anyone (a person or a company) can become client of my app.
+
+3. What features in the app, if any, are intended for use by the general public?
+- The feature to copy a download link and add it to the Aria2 server
+   In the demo video, I copy a link, add it by pressing the button "Add"
+- The feature to send a download link to the Aria2 server via the context menus.
+   In the demo video, you can see that I did a right click > Download with Aria2
+- The feature to manage (pause/resume a download, delete a download)
+   In the demo video, you can see that I clicked on the pause/resume//trash can icon on a specific download.
+
+4. How do users obtain an account?
+There is no account needed. The users only need to enter the name/hostname/port of his Aria2 server.
+
+5. Is there any paid content in the app and if so who pays for it? For example, do users pay for opening an account or using certain features in the app?
+- There is no paid content in the app.
