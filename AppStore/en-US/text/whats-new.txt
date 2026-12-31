@@ -1,0 +1,6 @@
+Accessibility improvements:
+- VoiceOver now reads every button by its action and file name
+- Messages when adding, pausing, deleting or purging fails
+- The popup says when the server can't be reached
+- Deleting a server asks for confirmation
+- Long file names are shown in full and progress stays readable

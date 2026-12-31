@@ -1,0 +1,56 @@
+name: App Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: preview changes nothing, prepare doesn't submit
+        required: true
+        type: choice
+        default: preview
+        options:
+          - preview
+          - prepare
+          - submit
+      version:
+        description: Version, such as 1.2.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency: app-store
+
+jobs:
+  app-store:
+    name: ${{ inputs.action }} ${{ inputs.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      # renovate: datasource=github-release-attachments depName=rorkai/App-Store-Connect-CLI
+      ASC_VERSION: 7.24.0
+      ASC_SHA256: f6ab78bb6f9d88fb244dfd1bd46ea6fcbab780a029a141ee35a9eafede509886
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install asc
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/bin/asc" \
+            "https://github.com/rorkai/App-Store-Connect-CLI/releases/download/$ASC_VERSION/asc_${ASC_VERSION}_linux_amd64"
+          echo "$ASC_SHA256  $RUNNER_TEMP/bin/asc" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/bin/asc"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Run ${{ inputs.action }}
+        env:
+          ACTION: ${{ inputs.action }}
+          VERSION: ${{ inputs.version }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: scripts/app-store.sh "$ACTION" "$VERSION"

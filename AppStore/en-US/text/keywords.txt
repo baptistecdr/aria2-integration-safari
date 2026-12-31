@@ -1,0 +1,1 @@
+aria2, aria2-integration, aria2-extension, aria, aria-integration, aria-extension
