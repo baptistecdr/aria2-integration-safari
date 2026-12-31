@@ -1,3 +1,13 @@
 {
-  "extends": ["github>baptistecdr/renovate-config"]
+  "extends": ["github>baptistecdr/renovate-config"],
+  "customManagers": [
+    {
+      "description": "Update the _VERSION and _SHA256 of a tool downloaded from a GitHub release, in the workflows",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/.+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>github-release-attachments) depName=(?<depName>\\S+)\\s+\\w+_VERSION: (?<currentValue>\\S+)\\s+\\w+_SHA256: (?<currentDigest>[a-f0-9]{64})"
+      ]
+    }
+  ]
 }

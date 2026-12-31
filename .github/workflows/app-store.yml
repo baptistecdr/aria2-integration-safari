@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
-      # When updating asc, take the checksum of asc_<version>_linux_amd64 from its GitHub release
+      # renovate: datasource=github-release-attachments depName=rorkai/App-Store-Connect-CLI
       ASC_VERSION: 7.24.0
       ASC_SHA256: f6ab78bb6f9d88fb244dfd1bd46ea6fcbab780a029a141ee35a9eafede509886
     steps:
