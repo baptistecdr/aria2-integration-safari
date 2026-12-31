@@ -29,4 +29,4 @@ The app works the same in all regions. The extension is available in English, Fr
 Not applicable. The app contains no protected third-party material. It offers no files, links, catalog or search: the user provides every link and file.
 
 6. IN-APP PURCHASE
-None. The app is free, and all its features are included.
+None. The app is a one-time purchase on the App Store, and all its features are included. There is no subscription or other paid content.
