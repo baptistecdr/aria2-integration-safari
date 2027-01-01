@@ -40,6 +40,16 @@ struct OptionsStoreTests {
         #expect(OptionsStore.servers(in: defaults).isEmpty)
     }
 
+    @Test("Tells whether the options differ from the saved ones")
+    func detectsChanges() {
+        #expect(OptionsStore.isChanged(serializedOptions: Self.serializedOptions, in: defaults))
+
+        OptionsStore.save(serializedOptions: Self.serializedOptions, in: defaults)
+
+        #expect(OptionsStore.isChanged(serializedOptions: Self.serializedOptions, in: defaults) == false)
+        #expect(OptionsStore.isChanged(serializedOptions: #"{ "servers": {} }"#, in: defaults))
+    }
+
     @Test("Returns no server when nothing was synced yet")
     func emptyWhenNothingSaved() {
         #expect(OptionsStore.servers(in: defaults).isEmpty)

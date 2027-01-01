@@ -55,6 +55,32 @@
 		D28841432B49C2FB005DA686 /* js in Resources */ = {isa = PBXBuildFile; fileRef = D28841362B49C2FB005DA686 /* js */; };
 		D28841442B49C2FB005DA686 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = D28841372B49C2FB005DA686 /* icons */; };
 		D28841452B49C2FB005DA686 /* icons in Resources */ = {isa = PBXBuildFile; fileRef = D28841372B49C2FB005DA686 /* icons */; };
+		A2F000732E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A2F0006D2E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A2F000742E9B5C0100D1E2F3 /* DownloadsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000602E9B5C0100D1E2F3 /* DownloadsWidget.swift */; };
+		A2F000752E9B5C0100D1E2F3 /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000612E9B5C0100D1E2F3 /* WidgetIntents.swift */; };
+		A2F000762E9B5C0100D1E2F3 /* DownloadsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000622E9B5C0100D1E2F3 /* DownloadsProvider.swift */; };
+		A2F000772E9B5C0100D1E2F3 /* DownloadsWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000632E9B5C0100D1E2F3 /* DownloadsWidgetView.swift */; };
+		A2F000792E9B5C0100D1E2F3 /* Aria2IntegrationShare in Frameworks */ = {isa = PBXBuildFile; productRef = A2F000782E9B5C0100D1E2F3 /* Aria2IntegrationShare */; };
+		A2F0007B2E9B5C0100D1E2F3 /* Aria2IntegrationShare in Frameworks */ = {isa = PBXBuildFile; productRef = A2F0007A2E9B5C0100D1E2F3 /* Aria2IntegrationShare */; };
+		A2F0007C2E9B5C0100D1E2F3 /* WidgetSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000642E9B5C0100D1E2F3 /* WidgetSupport.swift */; };
+		A2F0008A2E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A2F000842E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A2F0008B2E9B5C0100D1E2F3 /* DownloadsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000602E9B5C0100D1E2F3 /* DownloadsWidget.swift */; };
+		A2F0008C2E9B5C0100D1E2F3 /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000612E9B5C0100D1E2F3 /* WidgetIntents.swift */; };
+		A2F0008D2E9B5C0100D1E2F3 /* DownloadsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000622E9B5C0100D1E2F3 /* DownloadsProvider.swift */; };
+		A2F0008E2E9B5C0100D1E2F3 /* DownloadsWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000632E9B5C0100D1E2F3 /* DownloadsWidgetView.swift */; };
+		A2F000902E9B5C0100D1E2F3 /* Aria2IntegrationShare in Frameworks */ = {isa = PBXBuildFile; productRef = A2F0008F2E9B5C0100D1E2F3 /* Aria2IntegrationShare */; };
+		A2F000922E9B5C0100D1E2F3 /* Aria2IntegrationShare in Frameworks */ = {isa = PBXBuildFile; productRef = A2F000912E9B5C0100D1E2F3 /* Aria2IntegrationShare */; };
+		A2F000932E9B5C0100D1E2F3 /* WidgetSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000642E9B5C0100D1E2F3 /* WidgetSupport.swift */; };
+		A2F000B22E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B12E9B5C0100D1E2F3 /* Localizable.xcstrings */; };
+		A2F000B32E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */; };
+		A2F000B42E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B12E9B5C0100D1E2F3 /* Localizable.xcstrings */; };
+		A2F000B52E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */; };
+		A2F000B72E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B62E9B5C0100D1E2F3 /* Localizable.xcstrings */; };
+		A2F000B82E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */; };
+		A2F000B92E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B62E9B5C0100D1E2F3 /* Localizable.xcstrings */; };
+		A2F000BA2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */; };
+		A2F000BB2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */; };
+		A2F000BC2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -86,6 +112,20 @@
 			remoteGlobalIDString = D267EA9D2B49BE5A00677AD6;
 			remoteInfo = "aria2-integration Extension (macOS)";
 		};
+		A2F000722E9B5C0100D1E2F3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D267EA5A2B49BE5900677AD6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A2F000662E9B5C0100D1E2F3;
+			remoteInfo = "aria2-integration Widget (iOS)";
+		};
+		A2F000892E9B5C0100D1E2F3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D267EA5A2B49BE5900677AD6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A2F0007D2E9B5C0100D1E2F3;
+			remoteInfo = "aria2-integration Widget (macOS)";
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -95,6 +135,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
+				A2F000732E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex in Embed Foundation Extensions */,
 				D267EA952B49BE5A00677AD6 /* Aria2 Integration Extension.appex in Embed Foundation Extensions */,
 				A2F000132E9B5C0100D1E2F3 /* Aria2 Integration Share Extension.appex in Embed Foundation Extensions */,
 			);
@@ -107,6 +148,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
+				A2F0008A2E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex in Embed Foundation Extensions */,
 				D267EA9F2B49BE5A00677AD6 /* Aria2 Integration Extension.appex in Embed Foundation Extensions */,
 				A2F000492E9B5C0100D1E2F3 /* Aria2 Integration Share Extension.appex in Embed Foundation Extensions */,
 			);
@@ -160,6 +202,23 @@
 		D28841362B49C2FB005DA686 /* js */ = {isa = PBXFileReference; lastKnownFileType = folder; path = js; sourceTree = "<group>"; };
 		D28841372B49C2FB005DA686 /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; path = icons; sourceTree = "<group>"; };
 		D295E14330A22CE5003E0AE0 /* aria2-integration (iOS).entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "aria2-integration (iOS).entitlements"; sourceTree = "<group>"; };
+		A2F000602E9B5C0100D1E2F3 /* DownloadsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadsWidget.swift; sourceTree = "<group>"; };
+		A2F000612E9B5C0100D1E2F3 /* WidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetIntents.swift; sourceTree = "<group>"; };
+		A2F000622E9B5C0100D1E2F3 /* DownloadsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadsProvider.swift; sourceTree = "<group>"; };
+		A2F000632E9B5C0100D1E2F3 /* DownloadsWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadsWidgetView.swift; sourceTree = "<group>"; };
+		A2F000642E9B5C0100D1E2F3 /* WidgetSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSupport.swift; sourceTree = "<group>"; };
+		A2F0006E2E9B5C0100D1E2F3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2F0006F2E9B5C0100D1E2F3 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
+		A2F0006D2E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Aria2 Integration Widget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2F000852E9B5C0100D1E2F3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2F000862E9B5C0100D1E2F3 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
+		A2F000842E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Aria2 Integration Widget.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "InfoPlist.xcstrings"; sourceTree = "<group>"; };
+		A2F000B12E9B5C0100D1E2F3 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "Localizable.xcstrings"; sourceTree = "<group>"; };
+		A2F000B62E9B5C0100D1E2F3 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = "Localizable.xcstrings"; sourceTree = "<group>"; };
+		A2F000BD2E9B5C0100D1E2F3 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = "fr"; path = "../fr.lproj/Main.html"; sourceTree = "<group>"; };
+		A2F000BE2E9B5C0100D1E2F3 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = "zh-Hans"; path = "../zh-Hans.lproj/Main.html"; sourceTree = "<group>"; };
+		A2F000BF2E9B5C0100D1E2F3 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = "mul"; path = "mul.lproj/Main.xcstrings"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -183,6 +242,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F0007B2E9B5C0100D1E2F3 /* Aria2IntegrationShare in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -190,6 +250,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000922E9B5C0100D1E2F3 /* Aria2IntegrationShare in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -209,6 +270,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A2F0006B2E9B5C0100D1E2F3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2F000792E9B5C0100D1E2F3 /* Aria2IntegrationShare in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2F000822E9B5C0100D1E2F3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2F000902E9B5C0100D1E2F3 /* Aria2IntegrationShare in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -225,6 +302,7 @@
 		A2F000402E9B5C0100D1E2F3 /* Shared (Share Extension) */ = {
 			isa = PBXGroup;
 			children = (
+				A2F000B62E9B5C0100D1E2F3 /* Localizable.xcstrings */,
 				A2F000092E9B5C0100D1E2F3 /* ShareView.swift */,
 			);
 			path = "Shared (Share Extension)";
@@ -262,6 +340,9 @@
 				A2F000052E9B5C0100D1E2F3 /* iOS (Share Extension) */,
 				A2F000412E9B5C0100D1E2F3 /* macOS (Share Extension) */,
 				A2F000402E9B5C0100D1E2F3 /* Shared (Share Extension) */,
+				A2F000652E9B5C0100D1E2F3 /* Shared (Widget) */,
+				A2F000702E9B5C0100D1E2F3 /* iOS (Widget) */,
+				A2F000872E9B5C0100D1E2F3 /* macOS (Widget) */,
 				D267EAA22B49BE5A00677AD6 /* macOS (Extension) */,
 				D267EA772B49BE5A00677AD6 /* Products */,
 			);
@@ -270,6 +351,8 @@
 		D267EA5E2B49BE5A00677AD6 /* Shared (App) */ = {
 			isa = PBXGroup;
 			children = (
+				A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */,
+				A2F000642E9B5C0100D1E2F3 /* WidgetSupport.swift */,
 				D267EA652B49BE5A00677AD6 /* ViewController.swift */,
 				D267EA662B49BE5A00677AD6 /* Assets.xcassets */,
 				A1C0FFEE0000000000000001 /* AppIcon.icon */,
@@ -320,7 +403,9 @@
 				D267EA942B49BE5A00677AD6 /* Aria2 Integration Extension.appex */,
 				D267EA9E2B49BE5A00677AD6 /* Aria2 Integration Extension.appex */,
 				A2F0000E2E9B5C0100D1E2F3 /* Aria2 Integration Share Extension.appex */,
+				A2F0006D2E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex */,
 				A2F000462E9B5C0100D1E2F3 /* Aria2 Integration Share Extension.appex */,
+				A2F000842E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -364,6 +449,36 @@
 				D267EAA42B49BE5A00677AD6 /* aria2-integration.entitlements */,
 			);
 			path = "macOS (Extension)";
+			sourceTree = "<group>";
+		};
+		A2F000652E9B5C0100D1E2F3 /* Shared (Widget) */ = {
+			isa = PBXGroup;
+			children = (
+				A2F000B12E9B5C0100D1E2F3 /* Localizable.xcstrings */,
+				A2F000602E9B5C0100D1E2F3 /* DownloadsWidget.swift */,
+				A2F000612E9B5C0100D1E2F3 /* WidgetIntents.swift */,
+				A2F000622E9B5C0100D1E2F3 /* DownloadsProvider.swift */,
+				A2F000632E9B5C0100D1E2F3 /* DownloadsWidgetView.swift */,
+			);
+			path = "Shared (Widget)";
+			sourceTree = "<group>";
+		};
+		A2F000702E9B5C0100D1E2F3 /* iOS (Widget) */ = {
+			isa = PBXGroup;
+			children = (
+				A2F0006E2E9B5C0100D1E2F3 /* Info.plist */,
+				A2F0006F2E9B5C0100D1E2F3 /* Widget.entitlements */,
+			);
+			path = "iOS (Widget)";
+			sourceTree = "<group>";
+		};
+		A2F000872E9B5C0100D1E2F3 /* macOS (Widget) */ = {
+			isa = PBXGroup;
+			children = (
+				A2F000852E9B5C0100D1E2F3 /* Info.plist */,
+				A2F000862E9B5C0100D1E2F3 /* Widget.entitlements */,
+			);
+			path = "macOS (Widget)";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -423,8 +538,12 @@
 			dependencies = (
 				D267EA972B49BE5A00677AD6 /* PBXTargetDependency */,
 				A2F0001A2E9B5C0100D1E2F3 /* PBXTargetDependency */,
+				A2F000712E9B5C0100D1E2F3 /* PBXTargetDependency */,
 			);
 			name = "aria2-integration (iOS)";
+			packageProductDependencies = (
+				A2F0007A2E9B5C0100D1E2F3 /* Aria2IntegrationShare */,
+			);
 			productName = "aria2-integration (iOS)";
 			productReference = D267EA762B49BE5A00677AD6 /* Aria2 Integration.app */;
 			productType = "com.apple.product-type.application";
@@ -443,8 +562,12 @@
 			dependencies = (
 				D267EAA12B49BE5A00677AD6 /* PBXTargetDependency */,
 				A2F000502E9B5C0100D1E2F3 /* PBXTargetDependency */,
+				A2F000882E9B5C0100D1E2F3 /* PBXTargetDependency */,
 			);
 			name = "aria2-integration (macOS)";
+			packageProductDependencies = (
+				A2F000912E9B5C0100D1E2F3 /* Aria2IntegrationShare */,
+			);
 			productName = "aria2-integration (macOS)";
 			productReference = D267EA882B49BE5A00677AD6 /* Aria2 Integration.app */;
 			productType = "com.apple.product-type.application";
@@ -489,6 +612,46 @@
 			productReference = D267EA9E2B49BE5A00677AD6 /* Aria2 Integration Extension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		A2F000662E9B5C0100D1E2F3 /* aria2-integration Widget (iOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A2F000672E9B5C0100D1E2F3 /* Build configuration list for PBXNativeTarget "aria2-integration Widget (iOS)" */;
+			buildPhases = (
+				A2F0006A2E9B5C0100D1E2F3 /* Sources */,
+				A2F0006B2E9B5C0100D1E2F3 /* Frameworks */,
+				A2F0006C2E9B5C0100D1E2F3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "aria2-integration Widget (iOS)";
+			packageProductDependencies = (
+				A2F000782E9B5C0100D1E2F3 /* Aria2IntegrationShare */,
+			);
+			productName = "aria2-integration Widget (iOS)";
+			productReference = A2F0006D2E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A2F0007D2E9B5C0100D1E2F3 /* aria2-integration Widget (macOS) */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A2F0007E2E9B5C0100D1E2F3 /* Build configuration list for PBXNativeTarget "aria2-integration Widget (macOS)" */;
+			buildPhases = (
+				A2F000812E9B5C0100D1E2F3 /* Sources */,
+				A2F000822E9B5C0100D1E2F3 /* Frameworks */,
+				A2F000832E9B5C0100D1E2F3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "aria2-integration Widget (macOS)";
+			packageProductDependencies = (
+				A2F0008F2E9B5C0100D1E2F3 /* Aria2IntegrationShare */,
+			);
+			productName = "aria2-integration Widget (macOS)";
+			productReference = A2F000842E9B5C0100D1E2F3 /* Aria2 Integration Widget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -502,8 +665,14 @@
 					A2F000152E9B5C0100D1E2F3 = {
 						CreatedOnToolsVersion = 27.2;
 					};
+					A2F000662E9B5C0100D1E2F3 = {
+						CreatedOnToolsVersion = 27.3;
+					};
 					A2F0004B2E9B5C0100D1E2F3 = {
 						CreatedOnToolsVersion = 27.2;
+					};
+					A2F0007D2E9B5C0100D1E2F3 = {
+						CreatedOnToolsVersion = 27.3;
 					};
 					D267EA752B49BE5A00677AD6 = {
 						CreatedOnToolsVersion = 15.1;
@@ -528,6 +697,8 @@
 			knownRegions = (
 				en,
 				Base,
+				fr,
+				"zh-Hans",
 			);
 			mainGroup = D267EA592B49BE5900677AD6;
 			packageReferences = (
@@ -542,7 +713,9 @@
 				D267EA932B49BE5A00677AD6 /* aria2-integration Extension (iOS) */,
 				D267EA9D2B49BE5A00677AD6 /* aria2-integration Extension (macOS) */,
 				A2F000152E9B5C0100D1E2F3 /* aria2-integration Share Extension (iOS) */,
+				A2F000662E9B5C0100D1E2F3 /* aria2-integration Widget (iOS) */,
 				A2F0004B2E9B5C0100D1E2F3 /* aria2-integration Share Extension (macOS) */,
+				A2F0007D2E9B5C0100D1E2F3 /* aria2-integration Widget (macOS) */,
 			);
 		};
 /* End PBXProject section */
@@ -552,6 +725,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000B82E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */,
+				A2F000B72E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -559,6 +734,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000BA2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */,
+				A2F000B92E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -566,6 +743,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000BB2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */,
 				D267EA7F2B49BE5A00677AD6 /* LaunchScreen.storyboard in Resources */,
 				D267EAA52B49BE5A00677AD6 /* Main.html in Resources */,
 				D267EAAB2B49BE5A00677AD6 /* Script.js in Resources */,
@@ -581,6 +759,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000BC2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */,
 				D255905D2B7006C800EEB118 /* Icon.png in Resources */,
 				D267EAAA2B49BE5A00677AD6 /* Style.css in Resources */,
 				D267EA8E2B49BE5A00677AD6 /* Main.storyboard in Resources */,
@@ -619,6 +798,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A2F0006C2E9B5C0100D1E2F3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2F000B32E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */,
+				A2F000B22E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2F000832E9B5C0100D1E2F3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2F000B52E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */,
+				A2F000B42E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -644,6 +841,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F0007C2E9B5C0100D1E2F3 /* WidgetSupport.swift in Sources */,
 				D267EAAD2B49BE5A00677AD6 /* ViewController.swift in Sources */,
 				D267EA7A2B49BE5A00677AD6 /* AppDelegate.swift in Sources */,
 				D267EA7C2B49BE5A00677AD6 /* SceneDelegate.swift in Sources */,
@@ -654,6 +852,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000932E9B5C0100D1E2F3 /* WidgetSupport.swift in Sources */,
 				D267EAAE2B49BE5A00677AD6 /* ViewController.swift in Sources */,
 				D267EA8B2B49BE5A00677AD6 /* AppDelegate.swift in Sources */,
 			);
@@ -672,6 +871,28 @@
 			buildActionMask = 2147483647;
 			files = (
 				D26EA6F92B49C58E00DC391A /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2F0006A2E9B5C0100D1E2F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2F000742E9B5C0100D1E2F3 /* DownloadsWidget.swift in Sources */,
+				A2F000752E9B5C0100D1E2F3 /* WidgetIntents.swift in Sources */,
+				A2F000762E9B5C0100D1E2F3 /* DownloadsProvider.swift in Sources */,
+				A2F000772E9B5C0100D1E2F3 /* DownloadsWidgetView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A2F000812E9B5C0100D1E2F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A2F0008B2E9B5C0100D1E2F3 /* DownloadsWidget.swift in Sources */,
+				A2F0008C2E9B5C0100D1E2F3 /* WidgetIntents.swift in Sources */,
+				A2F0008D2E9B5C0100D1E2F3 /* DownloadsProvider.swift in Sources */,
+				A2F0008E2E9B5C0100D1E2F3 /* DownloadsWidgetView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -698,12 +919,24 @@
 			target = D267EA9D2B49BE5A00677AD6 /* aria2-integration Extension (macOS) */;
 			targetProxy = D267EAA02B49BE5A00677AD6 /* PBXContainerItemProxy */;
 		};
+		A2F000712E9B5C0100D1E2F3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A2F000662E9B5C0100D1E2F3 /* aria2-integration Widget (iOS) */;
+			targetProxy = A2F000722E9B5C0100D1E2F3 /* PBXContainerItemProxy */;
+		};
+		A2F000882E9B5C0100D1E2F3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A2F0007D2E9B5C0100D1E2F3 /* aria2-integration Widget (macOS) */;
+			targetProxy = A2F000892E9B5C0100D1E2F3 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		D267EA602B49BE5A00677AD6 /* Main.html */ = {
 			isa = PBXVariantGroup;
 			children = (
+				A2F000BE2E9B5C0100D1E2F3 /* zh-Hans */,
+				A2F000BD2E9B5C0100D1E2F3 /* fr */,
 				D267EA612B49BE5A00677AD6 /* Base */,
 			);
 			name = Main.html;
@@ -729,6 +962,7 @@
 			isa = PBXVariantGroup;
 			children = (
 				D267EA8D2B49BE5A00677AD6 /* Base */,
+				A2F000BF2E9B5C0100D1E2F3 /* mul */,
 			);
 			name = Main.storyboard;
 			sourceTree = "<group>";
@@ -1267,6 +1501,123 @@
 			};
 			name = Release;
 		};
+		A2F000682E9B5C0100D1E2F3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "iOS (Widget)/Widget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "b7542fe";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Widget)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Aria2 Integration";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "2.2.1";
+				PRODUCT_BUNDLE_IDENTIFIER = "eu.bcosp.aria2-integration.Widget";
+				PRODUCT_NAME = "Aria2 Integration Widget";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A2F000692E9B5C0100D1E2F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "iOS (Widget)/Widget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "b7542fe";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "iOS (Widget)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Aria2 Integration";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = "$(RECOMMENDED_IPHONEOS_DEPLOYMENT_TARGET)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "2.2.1";
+				PRODUCT_BUNDLE_IDENTIFIER = "eu.bcosp.aria2-integration.Widget";
+				PRODUCT_NAME = "Aria2 Integration Widget";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A2F0007F2E9B5C0100D1E2F3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "macOS (Widget)/Widget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "b7542fe";
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Widget)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Aria2 Integration";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = "2.2.1";
+				PRODUCT_BUNDLE_IDENTIFIER = "eu.bcosp.aria2-integration.Widget";
+				PRODUCT_NAME = "Aria2 Integration Widget";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		A2F000802E9B5C0100D1E2F3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "macOS (Widget)/Widget.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "b7542fe";
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "macOS (Widget)/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Aria2 Integration";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MARKETING_VERSION = "2.2.1";
+				PRODUCT_BUNDLE_IDENTIFIER = "eu.bcosp.aria2-integration.Widget";
+				PRODUCT_NAME = "Aria2 Integration Widget";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1333,6 +1684,24 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		A2F000672E9B5C0100D1E2F3 /* Build configuration list for PBXNativeTarget "aria2-integration Widget (iOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2F000682E9B5C0100D1E2F3 /* Debug */,
+				A2F000692E9B5C0100D1E2F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A2F0007E2E9B5C0100D1E2F3 /* Build configuration list for PBXNativeTarget "aria2-integration Widget (macOS)" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A2F0007F2E9B5C0100D1E2F3 /* Debug */,
+				A2F000802E9B5C0100D1E2F3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -1359,6 +1728,26 @@
 			productName = Aria2IntegrationCore;
 		};
 		A2F000542E9B5C0100D1E2F3 /* Aria2IntegrationShare */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A2F0001E2E9B5C0100D1E2F3 /* XCLocalSwiftPackageReference "Packages/Aria2IntegrationCore" */;
+			productName = Aria2IntegrationShare;
+		};
+		A2F000782E9B5C0100D1E2F3 /* Aria2IntegrationShare */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A2F0001E2E9B5C0100D1E2F3 /* XCLocalSwiftPackageReference "Packages/Aria2IntegrationCore" */;
+			productName = Aria2IntegrationShare;
+		};
+		A2F0007A2E9B5C0100D1E2F3 /* Aria2IntegrationShare */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A2F0001E2E9B5C0100D1E2F3 /* XCLocalSwiftPackageReference "Packages/Aria2IntegrationCore" */;
+			productName = Aria2IntegrationShare;
+		};
+		A2F0008F2E9B5C0100D1E2F3 /* Aria2IntegrationShare */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A2F0001E2E9B5C0100D1E2F3 /* XCLocalSwiftPackageReference "Packages/Aria2IntegrationCore" */;
+			productName = Aria2IntegrationShare;
+		};
+		A2F000912E9B5C0100D1E2F3 /* Aria2IntegrationShare */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = A2F0001E2E9B5C0100D1E2F3 /* XCLocalSwiftPackageReference "Packages/Aria2IntegrationCore" */;
 			productName = Aria2IntegrationShare;

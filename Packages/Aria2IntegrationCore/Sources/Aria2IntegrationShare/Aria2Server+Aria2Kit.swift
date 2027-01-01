@@ -7,7 +7,7 @@ public struct Aria2RPCError: LocalizedError, Equatable {
     public let code: Int
     public let message: String
 
-    public var errorDescription: String? { "aria2 error \(code): \(message)" }
+    public var errorDescription: String? { String(localized: "aria2 error \(code): \(message)", bundle: .module) }
 }
 
 /// The server answered, but not like an aria2 JSON-RPC endpoint, or its settings cannot form a URL.
@@ -19,10 +19,11 @@ public enum Aria2ServerError: LocalizedError, Equatable {
 
     public var errorDescription: String? {
         switch self {
-        case .invalidAddress: "The server address is not valid. Check its host and path."
-        case let .invalidPort(port): "The server port \(port) is not valid."
-        case let .httpStatus(status): "The server answered with HTTP \(status). Check its path."
-        case .unexpectedResponse: "The server did not answer like aria2. Check its host, port and path."
+        case .invalidAddress: String(localized: "The server address is not valid. Check its host and path.", bundle: .module)
+        // Passed as strings, as numbers would be grouped (68,000).
+        case let .invalidPort(port): String(localized: "The server port \(String(port)) is not valid.", bundle: .module)
+        case let .httpStatus(status): String(localized: "The server answered with HTTP \(String(status)). Check its path.", bundle: .module)
+        case .unexpectedResponse: String(localized: "The server did not answer like aria2. Check its host, port and path.", bundle: .module)
         }
     }
 }
@@ -40,6 +41,22 @@ extension Aria2Server {
             AnyEncodable([String]()),
             AnyEncodable(rpcParameters),
         ], configuration: configuration)
+    }
+
+    /// The speeds, and at most `limit` unfinished downloads, read in a single request.
+    /// - Parameter configuration: overrides the URL session configuration.
+    public func downloadsSummary(limit: Int, configuration: URLSessionConfiguration? = nil) async throws -> DownloadsSummary {
+        let keys = AnyEncodable(DownloadResponse.keys)
+        let response = try await client(configuration: configuration).multicall(params: [
+            Aria2MulticallParams(methodName: .getGlobalStat, params: []),
+            Aria2MulticallParams(methodName: .tellActive, params: [keys]),
+            Aria2MulticallParams(methodName: .tellWaiting, params: [0, AnyEncodable(limit), keys]),
+        ])
+        let data = try Self.validate(response)
+        guard let summary = try? JSONDecoder().decode(DownloadsSummaryResponse.self, from: data) else {
+            throw Aria2ServerError.unexpectedResponse
+        }
+        return try summary.summary(limit: limit)
     }
 
     private struct RPCResponse: Decodable {
@@ -90,9 +107,12 @@ extension Aria2Server {
         )
     }
 
-    /// Alamofire only reports transport failures; JSON-RPC errors and HTTP statuses are checked here.
     private func call(_ method: Aria2Method, params: [AnyEncodable], configuration: URLSessionConfiguration?) async throws {
-        let response = try await client(configuration: configuration).call(method: method, params: params)
+        _ = try Self.validate(await client(configuration: configuration).call(method: method, params: params))
+    }
+
+    /// Alamofire only reports transport failures; JSON-RPC errors and HTTP statuses are checked here.
+    private static func validate(_ response: DataResponse<Data, AFError>) throws -> Data {
         let data: Data
         switch response.result {
         case let .success(body):
@@ -113,5 +133,6 @@ extension Aria2Server {
         guard rpcResponse?.hasResult == true else {
             throw Aria2ServerError.unexpectedResponse
         }
+        return data
     }
 }

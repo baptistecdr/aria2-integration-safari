@@ -80,6 +80,11 @@ public enum OptionsStore {
         return true
     }
 
+    /// Whether these options differ from the saved ones: the web extension sends them each time it starts.
+    public static func isChanged(serializedOptions: String, in defaults: UserDefaults? = AppGroup.defaults) -> Bool {
+        defaults?.string(forKey: optionsKey) != serializedOptions
+    }
+
     public static func servers(in defaults: UserDefaults? = AppGroup.defaults) -> [Aria2Server] {
         guard let json = defaults?.string(forKey: optionsKey),
               let options = try? JSONDecoder().decode(StoredOptions.self, from: Data(json.utf8))
