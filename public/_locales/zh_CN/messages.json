@@ -21,7 +21,7 @@
     "message": "端口"
   },
   "serverOptionsPath": {
-    "message": "Path"
+    "message": "路径"
   },
   "serverOptionsSecureConnection": {
     "message": "安全连接"

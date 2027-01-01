@@ -1,0 +1,86 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "The server address is not valid. Check its host and path." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'adresse du serveur n'est pas valide. Vérifiez son hôte et son chemin d'accès."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器地址无效。请检查主机和路径。"
+          }
+        }
+      }
+    },
+    "The server answered with HTTP %@. Check its path." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur a répondu avec le code HTTP %@. Vérifiez son chemin d'accès."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器返回 HTTP %@。请检查路径。"
+          }
+        }
+      }
+    },
+    "The server did not answer like aria2. Check its host, port and path." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le serveur n'a pas répondu comme aria2. Vérifiez son hôte, son port et son chemin d'accès."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器的响应不像 aria2。请检查主机、端口和路径。"
+          }
+        }
+      }
+    },
+    "The server port %@ is not valid." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le port %@ du serveur n'est pas valide."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "服务器端口 %@ 无效。"
+          }
+        }
+      }
+    },
+    "aria2 error %lld: %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreur aria2 %1$lld : %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aria2 错误 %1$lld：%2$@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

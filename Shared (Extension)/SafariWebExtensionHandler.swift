@@ -1,5 +1,6 @@
 import Aria2IntegrationCore
 import SafariServices
+import WidgetKit
 
 /// Receives `browser.runtime.sendNativeMessage` calls from the web extension (src/background/native-sync.ts).
 final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
@@ -12,7 +13,13 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
         var reply: [String: Any] = ["ok": false]
         if message?["type"] as? String == Self.syncOptionsMessageType,
            let serializedOptions = message?["options"] as? String {
-            reply["ok"] = OptionsStore.save(serializedOptions: serializedOptions)
+            let isChanged = OptionsStore.isChanged(serializedOptions: serializedOptions)
+            let isSaved = OptionsStore.save(serializedOptions: serializedOptions)
+            reply["ok"] = isSaved
+            // The system limits how often widgets are reloaded: only when there is something new to show.
+            if isSaved, isChanged {
+                WidgetCenter.shared.reloadAllTimelines()
+            }
         }
 
         let response = NSExtensionItem()

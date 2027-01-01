@@ -3,11 +3,12 @@ import PackageDescription
 
 let package = Package(
     name: "Aria2IntegrationCore",
+    defaultLocalization: "en",
     platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         // Linked by the Safari extensions: no third-party dependency.
         .library(name: "Aria2IntegrationCore", targets: ["Aria2IntegrationCore"]),
-        // Linked by the Share Extension: parses shared items and talks to aria2 through Aria2Kit.
+        // Linked by the apps, the Share Extensions and the widgets: parses shared items and talks to aria2 through Aria2Kit.
         .library(name: "Aria2IntegrationShare", targets: ["Aria2IntegrationShare"]),
     ],
     dependencies: [
@@ -17,7 +18,8 @@ let package = Package(
     ],
     targets: [
         .target(name: "Aria2IntegrationCore"),
-        .target(name: "Aria2IntegrationShare", dependencies: ["Aria2IntegrationCore", "Aria2Kit", "Alamofire"]),
+        .target(name: "Aria2IntegrationShare", dependencies: ["Aria2IntegrationCore", "Aria2Kit", "Alamofire"],
+                resources: [.process("Localizable.xcstrings")]),
         .testTarget(
             name: "Aria2IntegrationCoreTests",
             dependencies: ["Aria2IntegrationCore", "Aria2IntegrationShare"]
