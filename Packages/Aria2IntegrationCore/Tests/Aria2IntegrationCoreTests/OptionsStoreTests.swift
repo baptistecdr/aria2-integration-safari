@@ -32,6 +32,15 @@ struct OptionsStoreTests {
         #expect(servers.first?.secret == "token")
     }
 
+    @Test("Always returns the servers with the same name in the same order")
+    func sortsSameNames() {
+        let uuids = (0 ..< 20).map { String(format: "%02d", $0) }
+        let servers = uuids.map { #""\#($0)": { "uuid": "\#($0)", "name": "Localhost" }"# }.joined(separator: ",")
+        OptionsStore.save(serializedOptions: #"{ "servers": { \#(servers) } }"#, in: defaults)
+
+        #expect(OptionsStore.servers(in: defaults).map(\.uuid) == uuids)
+    }
+
     @Test("Overwrites the previous options")
     func overwritesPreviousOptions() {
         OptionsStore.save(serializedOptions: Self.serializedOptions, in: defaults)

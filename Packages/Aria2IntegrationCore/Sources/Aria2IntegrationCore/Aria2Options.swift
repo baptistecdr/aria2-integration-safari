@@ -89,6 +89,13 @@ public enum OptionsStore {
         guard let json = defaults?.string(forKey: optionsKey),
               let options = try? JSONDecoder().decode(StoredOptions.self, from: Data(json.utf8))
         else { return [] }
-        return options.servers.values.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        return options.servers.values.sorted {
+            switch $0.name.localizedCaseInsensitiveCompare($1.name) {
+            case .orderedAscending: true
+            case .orderedDescending: false
+            // A dictionary has no order of its own: servers with the same name would change places at each launch.
+            case .orderedSame: $0.uuid < $1.uuid
+            }
+        }
     }
 }

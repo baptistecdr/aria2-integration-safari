@@ -9,9 +9,11 @@ struct DownloadsWidgetView: View {
     var body: some View {
         switch entry.content {
         case .noServer:
-            MessageView(title: "No server", detail: "Add one in the extension settings in Safari.", date: nil)
+            MessageView(title: Text("No server"), detail: Text("Add one in the extension settings in Safari."), date: nil)
         case let .unreachable(server):
-            MessageView(title: "\(server) can't be reached", detail: nil, date: entry.date)
+            MessageView(title: Text("\(server) can't be reached"), detail: nil, date: entry.date)
+        case let .failed(message, server):
+            MessageView(title: Text(verbatim: server), detail: Text(verbatim: message), date: entry.date)
         case let .downloads(summary, server):
             switch family {
             #if os(iOS)
@@ -75,6 +77,30 @@ private struct Speed: View {
     }
 }
 
+private struct Counts: View {
+    let summary: DownloadsSummary
+    /// Symbols instead of words, for when the sentence is too long: it depends on the language and on the text size.
+    var isCompact = false
+
+    private var sentence: Text {
+        Text("\(summary.activeCount) active, \(summary.waitingCount) waiting")
+    }
+
+    var body: some View {
+        if isCompact {
+            HStack(spacing: 8) {
+                Label { Text(summary.activeCount, format: .number) } icon: { Image(systemName: "play.fill") }
+                Label { Text(summary.waitingCount, format: .number) } icon: { Image(systemName: "clock") }
+            }
+            .labelStyle(CompactLabelStyle())
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(sentence)
+        } else {
+            sentence
+        }
+    }
+}
+
 private struct CompactLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: 2) {
@@ -122,20 +148,34 @@ private struct ListView: View {
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ForEach(summary.downloads.prefix(maxDownloads)) { download in
-                    DownloadRow(download: download)
+                // As many rows as fit, which depends on the device and on the text size.
+                ViewThatFits(in: .vertical) {
+                    ForEach((1 ... min(summary.downloads.count, maxDownloads)).reversed(), id: \.self) { count in
+                        VStack(spacing: 8) {
+                            ForEach(summary.downloads.prefix(count)) { download in
+                                DownloadRow(download: download)
+                            }
+                        }
+                    }
                 }
-                Spacer(minLength: 0)
+                .frame(maxHeight: .infinity, alignment: .top)
             }
-            HStack {
-                Text("\(summary.activeCount) active, \(summary.waitingCount) waiting")
-                Speed(summary: summary)
-                Spacer(minLength: 4)
-                UpdatedAt(date: date)
+            ViewThatFits(in: .horizontal) {
+                footer(isCompact: false)
+                footer(isCompact: true)
             }
             .font(.caption2)
             .foregroundStyle(.secondary)
             .lineLimit(1)
+        }
+    }
+
+    private func footer(isCompact: Bool) -> some View {
+        HStack {
+            Counts(summary: summary, isCompact: isCompact)
+            Speed(summary: summary)
+            Spacer(minLength: 4)
+            UpdatedAt(date: date)
         }
     }
 }
@@ -177,7 +217,10 @@ private struct AccessoryView: View {
             Text(server)
                 .font(.headline)
                 .widgetAccentable()
-            Text("\(summary.activeCount) active, \(summary.waitingCount) waiting")
+            ViewThatFits(in: .horizontal) {
+                Counts(summary: summary)
+                Counts(summary: summary, isCompact: true)
+            }
             Speed(summary: summary)
         }
         .lineLimit(1)
@@ -188,8 +231,8 @@ private struct AccessoryView: View {
 
 private struct MessageView: View {
     @Environment(\.widgetFamily) private var family
-    let title: LocalizedStringKey
-    let detail: LocalizedStringKey?
+    let title: Text
+    let detail: Text?
     /// When set, the widget can be refreshed.
     let date: Date?
 
@@ -203,10 +246,10 @@ private struct MessageView: View {
 
     var body: some View {
         VStack(spacing: 4) {
-            Text(title)
+            title
                 .font(.headline)
             if let detail {
-                Text(detail)
+                detail
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

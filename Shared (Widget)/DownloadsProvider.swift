@@ -6,6 +6,8 @@ struct DownloadsEntry: TimelineEntry {
     enum Content {
         case noServer
         case unreachable(server: String)
+        /// The server answered with an error, or its settings are not valid.
+        case failed(message: String, server: String)
         case downloads(DownloadsSummary, server: String)
     }
 
@@ -45,12 +47,11 @@ struct DownloadsProvider: AppIntentTimelineProvider {
             return DownloadsEntry(date: .now, content: .noServer)
         }
 
-        let session = URLSessionConfiguration.ephemeral
-        // Widgets are given little time to load.
-        session.timeoutIntervalForRequest = 10
         do {
-            let summary = try await server.downloadsSummary(limit: Self.maxDownloads, configuration: session)
+            let summary = try await server.downloadsSummary(limit: Self.maxDownloads)
             return DownloadsEntry(date: .now, content: .downloads(summary, server: server.name))
+        } catch let error where error is Aria2RPCError || error is Aria2ServerError {
+            return DownloadsEntry(date: .now, content: .failed(message: error.localizedDescription, server: server.name))
         } catch {
             return DownloadsEntry(date: .now, content: .unreachable(server: server.name))
         }
