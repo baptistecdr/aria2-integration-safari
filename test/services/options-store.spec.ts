@@ -58,7 +58,7 @@ describe("options store", () => {
   describe("loadOptions", () => {
     it("should return options from storage", async () => {
       const server = createMockServer({ uuid: "server-id" });
-      const storedOptions = ExtensionOptions.create({ servers: { "server-id": server }, useCompleteFilePath: true });
+      const storedOptions = ExtensionOptions.create({ servers: { "server-id": server }, theme: Theme.Dark });
       const serialized = ExtensionOptions.serialize(storedOptions);
 
       vi.mocked(browser.storage.sync.get).mockResolvedValueOnce({
@@ -68,7 +68,7 @@ describe("options store", () => {
       const options = await loadOptions();
 
       expect(options.servers).toEqual(storedOptions.servers);
-      expect(options.useCompleteFilePath).toBe(true);
+      expect(options.theme).toBe(Theme.Dark);
     });
 
     it("should return default options when storage is empty", async () => {
@@ -105,10 +105,6 @@ describe("options store", () => {
       const server = createMockServer({ uuid: "server-1" });
       const storedOptions = ExtensionOptions.create({
         servers: { "server-1": server },
-        excludedProtocols: ["ftp"],
-        excludedSites: ["blocked.com"],
-        excludedFileTypes: ["zip"],
-        useCompleteFilePath: true,
         theme: Theme.Dark,
       });
       const serialized = ExtensionOptions.serialize(storedOptions);
@@ -119,16 +115,14 @@ describe("options store", () => {
 
       const options = await loadOptions();
 
-      expect(options.excludedProtocols).toEqual(["ftp"]);
-      expect(options.excludedSites).toEqual(["blocked.com"]);
-      expect(options.excludedFileTypes).toEqual(["zip"]);
-      expect(options.useCompleteFilePath).toBe(true);
+      expect(options.servers).toEqual({ "server-1": server });
       expect(options.theme).toBe(Theme.Dark);
     });
   });
 
   describe("createOptionsStore", () => {
     let store: OptionsStore;
+    const servers = { "server-1": createMockServer({ uuid: "server-1" }) };
 
     afterEach(() => {
       store.dispose();
@@ -177,11 +171,11 @@ describe("options store", () => {
       const listener = vi.fn();
       store.subscribe(listener);
 
-      const updated = await store.update((options) => ExtensionOptions.withOverrides(options, { useCompleteFilePath: true }));
+      const updated = await store.update((options) => ExtensionOptions.withOverrides(options, { servers }));
 
-      expect(updated.useCompleteFilePath).toBe(true);
-      expect(storage.stored().useCompleteFilePath).toBe(true);
-      expect(store.get().useCompleteFilePath).toBe(true);
+      expect(updated.servers).toEqual(servers);
+      expect(storage.stored().servers).toEqual(servers);
+      expect(store.get().servers).toEqual(servers);
       expect(listener).toHaveBeenCalledTimes(1);
       expect(listener).toHaveBeenCalledWith(updated);
     });
@@ -193,9 +187,9 @@ describe("options store", () => {
       // Another page changes the theme, and this store has not reloaded yet.
       storage.writeFromElsewhere(ExtensionOptions.create({ theme: Theme.Dark }));
 
-      await store.update((options) => ExtensionOptions.withOverrides(options, { useCompleteFilePath: true }));
+      await store.update((options) => ExtensionOptions.withOverrides(options, { servers }));
 
-      expect(storage.stored()).toEqual(ExtensionOptions.create({ theme: Theme.Dark, useCompleteFilePath: true }));
+      expect(storage.stored()).toEqual(ExtensionOptions.create({ theme: Theme.Dark, servers }));
     });
 
     it("should apply concurrent updates one after the other", async () => {
@@ -204,10 +198,10 @@ describe("options store", () => {
 
       await Promise.all([
         store.update((options) => ExtensionOptions.withOverrides(options, { theme: Theme.Dark })),
-        store.update((options) => ExtensionOptions.withOverrides(options, { useCompleteFilePath: true })),
+        store.update((options) => ExtensionOptions.withOverrides(options, { servers })),
       ]);
 
-      expect(storage.stored()).toEqual(ExtensionOptions.create({ theme: Theme.Dark, useCompleteFilePath: true }));
+      expect(storage.stored()).toEqual(ExtensionOptions.create({ theme: Theme.Dark, servers }));
     });
 
     it("should notify subscribers when the options are changed elsewhere", async () => {
@@ -243,7 +237,7 @@ describe("options store", () => {
       const unsubscribe = store.subscribe(listener);
 
       unsubscribe();
-      await store.update((options) => ExtensionOptions.withOverrides(options, { useCompleteFilePath: true }));
+      await store.update((options) => ExtensionOptions.withOverrides(options, { servers }));
 
       expect(listener).not.toHaveBeenCalled();
     });

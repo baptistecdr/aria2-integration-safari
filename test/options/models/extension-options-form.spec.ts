@@ -12,10 +12,6 @@ describe("extension options form", () => {
   it("gives back the same options when the form is not changed", () => {
     const options = ExtensionOptions.create({
       servers: { server1: Server.create({ uuid: "server1" }) },
-      excludedProtocols: ["ftp"],
-      excludedSites: ["example.com", "microsoft"],
-      excludedFileTypes: ["zip"],
-      useCompleteFilePath: true,
       theme: Theme.Dark,
     });
 
@@ -23,7 +19,7 @@ describe("extension options form", () => {
   });
 
   it("changes the theme and keeps everything else", () => {
-    const options = ExtensionOptions.create({ servers: { server1: Server.create({ uuid: "server1" }) }, excludedSites: ["a.com"], theme: Theme.Light });
+    const options = ExtensionOptions.create({ servers: { server1: Server.create({ uuid: "server1" }) }, theme: Theme.Light });
 
     const applied = applyExtensionOptionsFormValues(options, { theme: Theme.Auto });
 

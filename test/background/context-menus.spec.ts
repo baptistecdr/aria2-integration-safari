@@ -99,17 +99,17 @@ describe("Selected URLs", () => {
 
     expect(selectedUrls).toEqual(["linkUrl"]);
   });
-  it("should parse the selection text if link URL is not provided", () => {
+  it("should return only the links of the selection text if link URL is not provided", () => {
     const onClickData: browser.menus.OnClickData = {
       editable: false,
       menuItemId: 0,
       modifiers: [],
-      selectionText: "selectionText1\n\nselectionText2 selectionText3",
+      selectionText: "Download https://a.com/1\n\nor https://b.com/2 instead",
     };
 
     const selectedUrls = getSelectedUrls(onClickData);
 
-    expect(selectedUrls).toEqual(["selectionText1", "selectionText2", "selectionText3"]);
+    expect(selectedUrls).toEqual(["https://a.com/1", "https://b.com/2"]);
   });
 
   it("should return empty array if link URL and selection text is not provided", () => {

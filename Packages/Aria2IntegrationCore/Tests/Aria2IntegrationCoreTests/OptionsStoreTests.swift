@@ -18,10 +18,6 @@ struct OptionsStoreTests {
         "a": { "uuid": "a", "name": "Alpha", "host": "alpha.lan", "secret": "token" },
         "c": { "uuid": "c", "name": "beta", "host": "beta.lan" }
       },
-      "excludedProtocols": [],
-      "excludedSites": [],
-      "excludedFileTypes": [],
-      "useCompleteFilePath": false,
       "theme": "auto"
     }
     """

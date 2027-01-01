@@ -29,10 +29,6 @@ describe("ExtensionOptions", () => {
       const server = createMockServer();
       const options = ExtensionOptions.create({
         servers: { [server.uuid]: server },
-        excludedProtocols: ["http"],
-        excludedSites: ["example.com"],
-        excludedFileTypes: ["exe"],
-        useCompleteFilePath: true,
         theme: Theme.Dark,
       });
 
@@ -40,8 +36,6 @@ describe("ExtensionOptions", () => {
       const parsed = JSON.parse(serialized);
 
       expect(parsed.servers).toEqual(options.servers);
-      expect(parsed.excludedProtocols).toEqual(["http"]);
-      expect(parsed.useCompleteFilePath).toBe(true);
       expect(parsed.theme).toBe("dark");
     });
   });
@@ -130,12 +124,13 @@ describe("ExtensionOptions", () => {
 
   describe("withOverrides", () => {
     it("should apply overrides to a copy of options", () => {
-      const originalOptions = ExtensionOptions.create({ theme: Theme.Light, useCompleteFilePath: false });
+      const servers = { "test-uuid": createMockServer() };
+      const originalOptions = ExtensionOptions.create({ theme: Theme.Light, servers });
 
       const overriddenOptions = ExtensionOptions.withOverrides(originalOptions, { theme: Theme.Dark });
 
       expect(overriddenOptions.theme).toBe(Theme.Dark);
-      expect(overriddenOptions.useCompleteFilePath).toBe(false);
+      expect(overriddenOptions.servers).toEqual(servers);
       expect(overriddenOptions).not.toBe(originalOptions);
     });
 
@@ -157,6 +152,19 @@ describe("ExtensionOptions", () => {
 
     it("should fill in the defaults of the missing options", () => {
       expect(ExtensionOptions.deserialize("{}")).toEqual(ExtensionOptions.create());
+    });
+
+    it("should ignore the options removed since they were stored", () => {
+      const stored = JSON.stringify({
+        servers: {},
+        excludedProtocols: ["ftp"],
+        excludedSites: [],
+        excludedFileTypes: [],
+        useCompleteFilePath: true,
+        theme: "dark",
+      });
+
+      expect(ExtensionOptions.deserialize(stored)).toEqual({ servers: {}, theme: Theme.Dark });
     });
 
     it("should throw on invalid JSON", () => {
