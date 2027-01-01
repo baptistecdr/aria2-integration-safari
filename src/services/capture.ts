@@ -1,4 +1,4 @@
-import { isTorrentLike } from "@/domain/capture-rules";
+import { isTorrent, isTorrentLike } from "@/domain/capture-rules";
 import type { Server } from "@/domain/server";
 import { download, encodeFileToBase64 } from "@/platform/files";
 import type { Aria2Client, Aria2Parameters } from "@/services/aria2-client";
@@ -22,14 +22,14 @@ export function serverParameters(server: Server, incognito: boolean): Aria2Param
   return { ...(incognito && incognitoModeOptions?.overwriteRpcParameters ? incognitoModeOptions.rpcParameters : server.rpcParameters) };
 }
 
-function addTorrentOrMetalink(aria2: Aria2Client, base64: string, isTorrent: boolean, parameters: Aria2Parameters) {
-  return isTorrent ? aria2.addTorrent(base64, parameters) : aria2.addMetalink(base64, parameters);
+function addTorrentOrMetalink(aria2: Aria2Client, base64: string, asTorrent: boolean, parameters: Aria2Parameters) {
+  return asTorrent ? aria2.addTorrent(base64, parameters) : aria2.addMetalink(base64, parameters);
 }
 
 // Adds a .torrent or metalink file chosen by the user.
 export async function captureTorrentFile(aria2: Aria2Client, server: Server, file: File, incognito: boolean) {
   const base64 = await encodeFileToBase64(file);
-  return addTorrentOrMetalink(aria2, base64, file.name.endsWith("torrent"), serverParameters(server, incognito));
+  return addTorrentOrMetalink(aria2, base64, isTorrent(file.name), serverParameters(server, incognito));
 }
 
 // Downloads the .torrent or metalink file and adds it, so that aria2 downloads its content.
@@ -39,8 +39,7 @@ export async function captureTorrentFromUrl(aria2: Aria2Client, server: Server, 
   if (request.directory) {
     parameters.dir = request.directory;
   }
-  const isTorrent = request.url.endsWith(".torrent") || !!request.filename?.endsWith(".torrent");
-  return addTorrentOrMetalink(aria2, base64, isTorrent, parameters);
+  return addTorrentOrMetalink(aria2, base64, isTorrent(request.url) || isTorrent(request.filename), parameters);
 }
 
 // Sends the file to aria2. Torrents and metalinks are added so that aria2 downloads their content.

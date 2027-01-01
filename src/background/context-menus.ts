@@ -1,4 +1,5 @@
 import type { BackgroundContext } from "@/background/context";
+import { extractLinks } from "@/domain/capture-rules";
 import type { ExtensionOptions } from "@/domain/extension-options";
 import { getCookies } from "@/platform/cookies";
 import i18n from "@/platform/i18n";
@@ -41,10 +42,7 @@ export function getSelectedUrls(onClickData: browser.menus.OnClickData): string[
   if (onClickData.linkUrl) {
     return [onClickData.linkUrl];
   }
-  if (onClickData.selectionText) {
-    return onClickData.selectionText.split(/\s+/);
-  }
-  return [];
+  return extractLinks(onClickData.selectionText ?? "");
 }
 
 export function createContextMenuClickHandler({ store, connections }: BackgroundContext) {

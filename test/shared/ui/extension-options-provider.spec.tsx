@@ -2,6 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ExtensionOptions } from "@/domain/extension-options";
+import { Server } from "@/domain/server";
 import Theme from "@/domain/theme";
 import { createOptionsStore, type OptionsStore } from "@/services/options-store";
 import { ExtensionOptionsProvider, useExtensionOptions } from "@/shared/ui/extension-options-provider";
@@ -14,6 +15,13 @@ vi.mock("@/shared/ui/theme", async (importOriginal) => {
     applyTheme: vi.fn(),
   };
 });
+
+const serverNames = (options: ExtensionOptions) =>
+  Object.values(options.servers)
+    .map((server) => server.name)
+    .join(",");
+
+const optionsWithServer = (name: string) => ExtensionOptions.create({ servers: { server1: Server.create({ uuid: "server1", name }) } });
 
 const ThemeConsumer = () => {
   const { extensionOptions } = useExtensionOptions();
@@ -29,14 +37,14 @@ const NoopSetter = () => {
   );
 };
 
-const CaptureServerConsumer1 = () => {
+const ServersConsumer1 = () => {
   const { extensionOptions } = useExtensionOptions();
-  return <span data-testid="consumer-1">{extensionOptions.excludedSites.join(",")}</span>;
+  return <span data-testid="consumer-1">{serverNames(extensionOptions)}</span>;
 };
 
-const CaptureServerConsumer2 = () => {
+const ServersConsumer2 = () => {
   const { extensionOptions } = useExtensionOptions();
-  return <span data-testid="consumer-2">{extensionOptions.excludedSites.join(",")}</span>;
+  return <span data-testid="consumer-2">{serverNames(extensionOptions)}</span>;
 };
 
 const TestConsumer = () => {
@@ -44,8 +52,7 @@ const TestConsumer = () => {
   return (
     <div>
       <span data-testid="theme">{extensionOptions.theme}</span>
-      <span data-testid="capture-downloads">{String(extensionOptions.useCompleteFilePath)}</span>
-      <span data-testid="capture-server">{extensionOptions.excludedSites.join(",")}</span>
+      <span data-testid="servers">{serverNames(extensionOptions)}</span>
     </div>
   );
 };
@@ -94,7 +101,7 @@ describe("extension-options-provider", () => {
     });
 
     it("should load extension options from storage on mount", async () => {
-      const storedOptions = ExtensionOptions.create({ excludedSites: ["my-server.com"], useCompleteFilePath: true });
+      const storedOptions = optionsWithServer("my-server");
       vi.mocked(browser.storage.sync.get).mockResolvedValueOnce({
         options: ExtensionOptions.serialize(storedOptions),
       });
@@ -106,8 +113,7 @@ describe("extension-options-provider", () => {
       );
 
       await waitFor(() => {
-        expect(screen.getByTestId("capture-server")).toHaveTextContent("my-server.com");
-        expect(screen.getByTestId("capture-downloads")).toHaveTextContent("true");
+        expect(screen.getByTestId("servers")).toHaveTextContent("my-server");
       });
     });
 
@@ -122,8 +128,7 @@ describe("extension-options-provider", () => {
 
       await waitFor(() => {
         expect(screen.getByTestId("theme")).toHaveTextContent(Theme.Auto);
-        expect(screen.getByTestId("capture-downloads")).toHaveTextContent("false");
-        expect(screen.getByTestId("capture-server")).toHaveTextContent("");
+        expect(screen.getByTestId("servers")).toBeEmptyDOMElement();
       });
     });
 
@@ -208,27 +213,27 @@ describe("extension-options-provider", () => {
           <TestConsumer />
         </ExtensionOptionsProvider>,
       );
-      await waitFor(() => expect(screen.getByTestId("capture-downloads")).toHaveTextContent("false"));
+      await waitFor(() => expect(screen.getByTestId("servers")).toBeEmptyDOMElement());
 
-      // E.g. capture downloads toggled with the keyboard shortcut while the page is open.
-      const changedOptions = ExtensionOptions.serialize(ExtensionOptions.create({ useCompleteFilePath: true }));
+      // E.g. a server added from the options page while the popup is open.
+      const changedOptions = ExtensionOptions.serialize(optionsWithServer("new-server"));
       vi.mocked(browser.storage.sync.get).mockResolvedValueOnce({ options: changedOptions });
       const onChanged = vi.mocked(browser.storage.onChanged.addListener).mock.calls.at(-1)?.[0] as (changes: object, areaName: string) => void;
       onChanged({ options: { newValue: changedOptions } }, "sync");
 
-      await waitFor(() => expect(screen.getByTestId("capture-downloads")).toHaveTextContent("true"));
+      await waitFor(() => expect(screen.getByTestId("servers")).toHaveTextContent("new-server"));
     });
 
     it("should share the same context value across multiple consumers", async () => {
-      const storedOptions = ExtensionOptions.create({ excludedSites: ["shared-server"], useCompleteFilePath: true });
+      const storedOptions = optionsWithServer("shared-server");
       vi.mocked(browser.storage.sync.get).mockResolvedValueOnce({
         options: ExtensionOptions.serialize(storedOptions),
       });
 
       render(
         <ExtensionOptionsProvider store={newStore()}>
-          <CaptureServerConsumer1 />
-          <CaptureServerConsumer2 />
+          <ServersConsumer1 />
+          <ServersConsumer2 />
         </ExtensionOptionsProvider>,
       );
 

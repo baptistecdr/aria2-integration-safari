@@ -29,7 +29,7 @@ describe("ExtensionOptionsTab", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     updateExtensionOptions.mockImplementation(async (updater) => updater(current));
-    showOptions(ExtensionOptions.create({ servers: { server1: server }, excludedSites: ["example.com"], theme: Theme.Light }));
+    showOptions(ExtensionOptions.create({ servers: { server1: server }, theme: Theme.Light }));
   });
 
   it("shows the theme", () => {
@@ -47,7 +47,7 @@ describe("ExtensionOptionsTab", () => {
     await user.click(screen.getByRole("button", { name: "serverOptionsSave" }));
 
     const saved: ExtensionOptions = await updateExtensionOptions.mock.results[0].value;
-    expect(saved).toMatchObject({ servers: { server1: server }, excludedSites: ["example.com"], theme: Theme.Dark });
+    expect(saved).toMatchObject({ servers: { server1: server }, theme: Theme.Dark });
     expect(await screen.findByText("serverOptionsSuccess")).toBeInTheDocument();
   });
 

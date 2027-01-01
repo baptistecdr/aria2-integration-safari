@@ -25,6 +25,12 @@ describe("captureTorrentFile", () => {
     expect(rpc.call).toHaveBeenCalledWith("aria2.addTorrent", "ZGF0YQ==", [], { key: "value" });
   });
 
+  it("calls aria2.addTorrent whatever the case of the extension", async () => {
+    await capture.captureTorrentFile(aria2, server, new File(["data"], "FILE.TORRENT"), false);
+
+    expect(rpc.call).toHaveBeenCalledWith("aria2.addTorrent", "ZGF0YQ==", [], { key: "value" });
+  });
+
   it("calls aria2.addMetalink for non-torrent file", async () => {
     const file = new Blob(["data"]);
     Object.defineProperty(file, "name", { value: "file.meta4" });
@@ -143,6 +149,7 @@ describe("captureUrl with torrents", () => {
 
   it.each([
     { description: "the URL is a torrent", url: "http://test/file.torrent", filename: undefined, method: "aria2.addTorrent" },
+    { description: "the URL is a torrent with a query", url: "http://test/file.torrent?token=abc", filename: undefined, method: "aria2.addTorrent" },
     { description: "the filename is a torrent", url: "http://test/download", filename: "file.torrent", method: "aria2.addTorrent" },
     { description: "the URL is a metalink", url: "http://test/file.metalink", filename: undefined, method: "aria2.addMetalink" },
   ])("adds the file content when $description", async ({ url, filename, method }) => {
