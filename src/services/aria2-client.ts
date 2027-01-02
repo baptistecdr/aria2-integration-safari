@@ -28,7 +28,7 @@ export function createAria2Client(server: Partial<Server>, rpc: Pick<Aria2, "cal
   return {
     addUri: (uris, parameters) => rpc.call("aria2.addUri", uris, parameters),
     addTorrent: (base64, parameters) => rpc.call("aria2.addTorrent", base64, [], parameters),
-    addMetalink: (base64, parameters) => rpc.call("aria2.addMetalink", base64, [], parameters),
+    addMetalink: (base64, parameters) => rpc.call("aria2.addMetalink", base64, parameters),
     pause: (gid) => rpc.call("aria2.pause", gid),
     unpause: (gid) => rpc.call("aria2.unpause", gid),
     remove: (gid) => rpc.call("aria2.remove", gid),

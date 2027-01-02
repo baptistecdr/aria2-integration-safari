@@ -26,7 +26,7 @@ describe("Aria2Client", () => {
   it.each([
     ["addUri", () => client.addUri(["https://example.com/file"], { dir: "/tmp" }), ["aria2.addUri", ["https://example.com/file"], { dir: "/tmp" }]],
     ["addTorrent", () => client.addTorrent("ZGF0YQ==", { dir: "/tmp" }), ["aria2.addTorrent", "ZGF0YQ==", [], { dir: "/tmp" }]],
-    ["addMetalink", () => client.addMetalink("ZGF0YQ==", {}), ["aria2.addMetalink", "ZGF0YQ==", [], {}]],
+    ["addMetalink", () => client.addMetalink("ZGF0YQ==", {}), ["aria2.addMetalink", "ZGF0YQ==", {}]],
     ["pause", () => client.pause("gid"), ["aria2.pause", "gid"]],
     ["unpause", () => client.unpause("gid"), ["aria2.unpause", "gid"]],
     ["remove", () => client.remove("gid"), ["aria2.remove", "gid"]],

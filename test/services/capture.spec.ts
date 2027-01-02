@@ -37,7 +37,7 @@ describe("captureTorrentFile", () => {
 
     await capture.captureTorrentFile(aria2, server, file as any, false);
 
-    expect(rpc.call).toHaveBeenCalledWith("aria2.addMetalink", "ZGF0YQ==", [], { key: "value" });
+    expect(rpc.call).toHaveBeenCalledWith("aria2.addMetalink", "ZGF0YQ==", { key: "value" });
   });
 });
 
@@ -74,7 +74,7 @@ describe("captureTorrentFromUrl", () => {
 
     await capture.captureTorrentFromUrl(aria2, server, { url: "http://test.meta4", incognito: false });
 
-    expect(rpc.call).toHaveBeenCalledWith("aria2.addMetalink", "ZGF0YQ==", [], { key: "value" });
+    expect(rpc.call).toHaveBeenCalledWith("aria2.addMetalink", "ZGF0YQ==", { key: "value" });
   });
 
   it("includes directory in parameters when provided", async () => {
@@ -82,7 +82,7 @@ describe("captureTorrentFromUrl", () => {
 
     await capture.captureTorrentFromUrl(aria2, server, { url: "http://test.meta4", incognito: false, directory: "/downloads" });
 
-    expect(rpc.call).toHaveBeenCalledWith("aria2.addMetalink", "ZGF0YQ==", [], { key: "value", dir: "/downloads" });
+    expect(rpc.call).toHaveBeenCalledWith("aria2.addMetalink", "ZGF0YQ==", { key: "value", dir: "/downloads" });
   });
 });
 
@@ -148,15 +148,20 @@ describe("captureUrl with torrents", () => {
   });
 
   it.each([
-    { description: "the URL is a torrent", url: "http://test/file.torrent", filename: undefined, method: "aria2.addTorrent" },
-    { description: "the URL is a torrent with a query", url: "http://test/file.torrent?token=abc", filename: undefined, method: "aria2.addTorrent" },
-    { description: "the filename is a torrent", url: "http://test/download", filename: "file.torrent", method: "aria2.addTorrent" },
-    { description: "the URL is a metalink", url: "http://test/file.metalink", filename: undefined, method: "aria2.addMetalink" },
-  ])("adds the file content when $description", async ({ url, filename, method }) => {
+    { description: "the URL is a torrent", url: "http://test/file.torrent", filename: undefined, args: ["aria2.addTorrent", "ZGF0YQ==", []] },
+    {
+      description: "the URL is a torrent with a query",
+      url: "http://test/file.torrent?token=abc",
+      filename: undefined,
+      args: ["aria2.addTorrent", "ZGF0YQ==", []],
+    },
+    { description: "the filename is a torrent", url: "http://test/download", filename: "file.torrent", args: ["aria2.addTorrent", "ZGF0YQ==", []] },
+    { description: "the URL is a metalink", url: "http://test/file.metalink", filename: undefined, args: ["aria2.addMetalink", "ZGF0YQ=="] },
+  ])("adds the file content when $description", async ({ url, filename, args }) => {
     await capture.captureUrl(aria2, server, { url, filename, incognito: false });
 
     expect(global.fetch).toHaveBeenCalledWith(url);
-    expect(rpc.call).toHaveBeenCalledWith(method, "ZGF0YQ==", [], { key: "value" });
+    expect(rpc.call).toHaveBeenCalledWith(...args, { key: "value" });
   });
 
   it("sends empty referer and cookie headers when none is given", async () => {

@@ -41,6 +41,16 @@ struct OptionsStoreTests {
         #expect(OptionsStore.servers(in: defaults).map(\.uuid) == uuids)
     }
 
+    @Test("Remembers the last server, also when the options change")
+    func lastServer() {
+        #expect(OptionsStore.lastServerID(in: defaults) == nil)
+
+        OptionsStore.save(lastServerID: "b", in: defaults)
+        OptionsStore.save(serializedOptions: Self.serializedOptions, in: defaults)
+
+        #expect(OptionsStore.lastServerID(in: defaults) == "b")
+    }
+
     @Test("Overwrites the previous options")
     func overwritesPreviousOptions() {
         OptionsStore.save(serializedOptions: Self.serializedOptions, in: defaults)
