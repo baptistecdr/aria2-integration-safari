@@ -81,6 +81,16 @@
 		A2F000BA2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */; };
 		A2F000BB2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */; };
 		A2F000BC2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */; };
+		A2F000C12E9B5C0100D1E2F3 /* ServerEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000C02E9B5C0100D1E2F3 /* ServerEntity.swift */; };
+		A2F000C22E9B5C0100D1E2F3 /* ServerEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000C02E9B5C0100D1E2F3 /* ServerEntity.swift */; };
+		A2F000C32E9B5C0100D1E2F3 /* ServerEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000C02E9B5C0100D1E2F3 /* ServerEntity.swift */; };
+		A2F000C42E9B5C0100D1E2F3 /* ServerEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000C02E9B5C0100D1E2F3 /* ServerEntity.swift */; };
+		A2F000C62E9B5C0100D1E2F3 /* ShortcutsIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000C52E9B5C0100D1E2F3 /* ShortcutsIntents.swift */; };
+		A2F000C72E9B5C0100D1E2F3 /* ShortcutsIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F000C52E9B5C0100D1E2F3 /* ShortcutsIntents.swift */; };
+		A2F000C92E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000C82E9B5C0100D1E2F3 /* Localizable.xcstrings */; };
+		A2F000CA2E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000C82E9B5C0100D1E2F3 /* Localizable.xcstrings */; };
+		A2F000CC2E9B5C0100D1E2F3 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000CB2E9B5C0100D1E2F3 /* AppShortcuts.xcstrings */; };
+		A2F000CD2E9B5C0100D1E2F3 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A2F000CB2E9B5C0100D1E2F3 /* AppShortcuts.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -219,6 +229,10 @@
 		A2F000BD2E9B5C0100D1E2F3 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = "fr"; path = "../fr.lproj/Main.html"; sourceTree = "<group>"; };
 		A2F000BE2E9B5C0100D1E2F3 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = "zh-Hans"; path = "../zh-Hans.lproj/Main.html"; sourceTree = "<group>"; };
 		A2F000BF2E9B5C0100D1E2F3 /* mul */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = "mul"; path = "mul.lproj/Main.xcstrings"; sourceTree = "<group>"; };
+		A2F000C02E9B5C0100D1E2F3 /* ServerEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerEntity.swift; sourceTree = "<group>"; };
+		A2F000C52E9B5C0100D1E2F3 /* ShortcutsIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutsIntents.swift; sourceTree = "<group>"; };
+		A2F000C82E9B5C0100D1E2F3 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		A2F000CB2E9B5C0100D1E2F3 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -351,6 +365,10 @@
 		D267EA5E2B49BE5A00677AD6 /* Shared (App) */ = {
 			isa = PBXGroup;
 			children = (
+				A2F000C02E9B5C0100D1E2F3 /* ServerEntity.swift */,
+				A2F000C52E9B5C0100D1E2F3 /* ShortcutsIntents.swift */,
+				A2F000C82E9B5C0100D1E2F3 /* Localizable.xcstrings */,
+				A2F000CB2E9B5C0100D1E2F3 /* AppShortcuts.xcstrings */,
 				A2F000B02E9B5C0100D1E2F3 /* InfoPlist.xcstrings */,
 				A2F000642E9B5C0100D1E2F3 /* WidgetSupport.swift */,
 				D267EA652B49BE5A00677AD6 /* ViewController.swift */,
@@ -743,6 +761,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000CC2E9B5C0100D1E2F3 /* AppShortcuts.xcstrings in Resources */,
+				A2F000C92E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */,
 				A2F000BB2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */,
 				D267EA7F2B49BE5A00677AD6 /* LaunchScreen.storyboard in Resources */,
 				D267EAA52B49BE5A00677AD6 /* Main.html in Resources */,
@@ -759,6 +779,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000CD2E9B5C0100D1E2F3 /* AppShortcuts.xcstrings in Resources */,
+				A2F000CA2E9B5C0100D1E2F3 /* Localizable.xcstrings in Resources */,
 				A2F000BC2E9B5C0100D1E2F3 /* InfoPlist.xcstrings in Resources */,
 				D255905D2B7006C800EEB118 /* Icon.png in Resources */,
 				D267EAAA2B49BE5A00677AD6 /* Style.css in Resources */,
@@ -841,6 +863,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000C62E9B5C0100D1E2F3 /* ShortcutsIntents.swift in Sources */,
+				A2F000C12E9B5C0100D1E2F3 /* ServerEntity.swift in Sources */,
 				A2F0007C2E9B5C0100D1E2F3 /* WidgetSupport.swift in Sources */,
 				D267EAAD2B49BE5A00677AD6 /* ViewController.swift in Sources */,
 				D267EA7A2B49BE5A00677AD6 /* AppDelegate.swift in Sources */,
@@ -852,6 +876,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000C72E9B5C0100D1E2F3 /* ShortcutsIntents.swift in Sources */,
+				A2F000C22E9B5C0100D1E2F3 /* ServerEntity.swift in Sources */,
 				A2F000932E9B5C0100D1E2F3 /* WidgetSupport.swift in Sources */,
 				D267EAAE2B49BE5A00677AD6 /* ViewController.swift in Sources */,
 				D267EA8B2B49BE5A00677AD6 /* AppDelegate.swift in Sources */,
@@ -878,6 +904,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000C32E9B5C0100D1E2F3 /* ServerEntity.swift in Sources */,
 				A2F000742E9B5C0100D1E2F3 /* DownloadsWidget.swift in Sources */,
 				A2F000752E9B5C0100D1E2F3 /* WidgetIntents.swift in Sources */,
 				A2F000762E9B5C0100D1E2F3 /* DownloadsProvider.swift in Sources */,
@@ -889,6 +916,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A2F000C42E9B5C0100D1E2F3 /* ServerEntity.swift in Sources */,
 				A2F0008B2E9B5C0100D1E2F3 /* DownloadsWidget.swift in Sources */,
 				A2F0008C2E9B5C0100D1E2F3 /* WidgetIntents.swift in Sources */,
 				A2F0008D2E9B5C0100D1E2F3 /* DownloadsProvider.swift in Sources */,

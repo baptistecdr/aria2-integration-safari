@@ -71,6 +71,22 @@
         }
       }
     },
+    "Deleted Server" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur supprimé"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已删除的服务器"
+          }
+        }
+      }
+    },
     "Download speed: %@ per second" : {
       "localizations" : {
         "fr" : {

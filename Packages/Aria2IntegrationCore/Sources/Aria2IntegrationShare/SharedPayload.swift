@@ -33,6 +33,22 @@ public enum SharedPayload: Hashable, Sendable {
                 payloads += extractLinks(from: await loadText(from: provider) ?? "").map(SharedPayload.uri)
             }
         }
+        return withoutDuplicates(payloads)
+    }
+
+    /// The links of a text, in order and without duplicates.
+    public static func payloads(inText text: String) -> [SharedPayload] {
+        withoutDuplicates(extractLinks(from: text).map(SharedPayload.uri))
+    }
+
+    /// `nil` when the file is neither a torrent nor a metalink, according to its type or else its name.
+    public init?(data: Data, fileName: String, typeIdentifier: String? = nil) {
+        guard let kind = FileKind.allCases.first(where: { $0.typeIdentifier == typeIdentifier }) ?? FileKind(fileName: fileName)
+        else { return nil }
+        self = kind.payload(data, name: fileName)
+    }
+
+    private static func withoutDuplicates(_ payloads: [SharedPayload]) -> [SharedPayload] {
         var seen: Set<SharedPayload> = []
         return payloads.filter { seen.insert($0).inserted }
     }

@@ -29,7 +29,8 @@ public enum Aria2ServerError: LocalizedError, Equatable {
 }
 
 extension URLSessionConfiguration {
-    public static var downloadsSummary: URLSessionConfiguration {
+    /// Gives up quickly, for widgets and shortcuts: the system gives them little time.
+    public static var shortTimeout: URLSessionConfiguration {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 10
         return configuration
@@ -88,12 +89,22 @@ extension Aria2Server {
         return (remaining, firstError)
     }
 
+    /// - Parameter configuration: overrides the URL session configuration (used by tests to stub the network).
+    public func pauseAll(configuration: URLSessionConfiguration? = nil) async throws {
+        try await call(.pauseAll, params: [], configuration: configuration)
+    }
+
+    /// - Parameter configuration: overrides the URL session configuration (used by tests to stub the network).
+    public func unpauseAll(configuration: URLSessionConfiguration? = nil) async throws {
+        try await call(.unpauseAll, params: [], configuration: configuration)
+    }
+
     /// The speeds, and at most `limit` unfinished downloads, read in a single request.
     /// - Parameter configuration: overrides the URL session configuration, which gives up quickly by default as
     ///   widgets are given little time to load.
     public func downloadsSummary(
         limit: Int,
-        configuration: URLSessionConfiguration = .downloadsSummary
+        configuration: URLSessionConfiguration = .shortTimeout
     ) async throws -> DownloadsSummary {
         let keys = AnyEncodable(DownloadResponse.keys)
         let response = try await client(configuration: configuration).multicall(params: [
