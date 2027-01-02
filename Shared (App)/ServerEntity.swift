@@ -17,11 +17,20 @@ struct ServerEntity: AppEntity {
         id = server.id
         name = server.name
     }
+
+    fileprivate init(deletedID: String) {
+        id = deletedID
+        name = String(localized: "Deleted Server")
+    }
 }
 
 struct ServerQuery: EntityQuery {
+    /// Deleted servers are kept: without them, a shortcut could not tell that a server had been chosen, and would use another.
     func entities(for identifiers: [ServerEntity.ID]) async throws -> [ServerEntity] {
-        OptionsStore.servers().filter { identifiers.contains($0.id) }.map(ServerEntity.init)
+        let servers = OptionsStore.servers()
+        return identifiers.map { id in
+            servers.first { $0.id == id }.map(ServerEntity.init) ?? ServerEntity(deletedID: id)
+        }
     }
 
     func suggestedEntities() async throws -> [ServerEntity] {

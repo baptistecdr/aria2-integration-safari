@@ -5,10 +5,11 @@ import UniformTypeIdentifiers
 import WidgetKit
 
 // The actions of the Shortcuts app. Saved shortcuts refer to the names of the intents and of their parameters:
-// renaming one breaks them.
+// renaming one breaks them. Those that change something on a server require an unlocked device, as Siri answers anyone.
 
 struct SendLinksIntent: AppIntent {
     static let title: LocalizedStringResource = "Send Links"
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
     static let description = IntentDescription(
         "Sends the links found in a text to an aria2 server, magnet links included, and returns how many were sent."
     )
@@ -40,6 +41,7 @@ struct SendLinksIntent: AppIntent {
 
 struct SendFilesIntent: AppIntent {
     static let title: LocalizedStringResource = "Send Torrent or Metalink Files"
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
     static let description = IntentDescription(
         "Sends torrent and metalink files to an aria2 server, which downloads their content, and returns how many were sent."
     )
@@ -137,6 +139,7 @@ struct GetDownloadsStatusIntent: AppIntent {
 
 struct PauseDownloadsIntent: AppIntent {
     static let title: LocalizedStringResource = "Pause All Downloads"
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
     static let description = IntentDescription("Pauses all the downloads of an aria2 server.")
 
     /// Asked when there are several servers and none is chosen.
@@ -149,7 +152,7 @@ struct PauseDownloadsIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let server = try await $server.resolve()
-        try await ShortcutError.wrapping { try await server.pauseAll() }
+        try await ShortcutError.wrapping { try await server.pauseAll(configuration: .shortTimeout) }
         WidgetCenter.shared.reloadAllTimelines()
         return .result(dialog: "Downloads paused on \(server.name)")
     }
@@ -157,6 +160,7 @@ struct PauseDownloadsIntent: AppIntent {
 
 struct ResumeDownloadsIntent: AppIntent {
     static let title: LocalizedStringResource = "Resume All Downloads"
+    static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
     static let description = IntentDescription("Resumes all the paused downloads of an aria2 server.")
 
     /// Asked when there are several servers and none is chosen.
@@ -169,7 +173,7 @@ struct ResumeDownloadsIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let server = try await $server.resolve()
-        try await ShortcutError.wrapping { try await server.unpauseAll() }
+        try await ShortcutError.wrapping { try await server.unpauseAll(configuration: .shortTimeout) }
         WidgetCenter.shared.reloadAllTimelines()
         return .result(dialog: "Downloads resumed on \(server.name)")
     }
@@ -223,7 +227,7 @@ struct ServerOptionsProvider: DynamicOptionsProvider {
 /// The system only shows the message of errors that conform to `CustomLocalizedStringResourceConvertible`.
 enum ShortcutError: Error, CustomLocalizedStringResourceConvertible {
     case noServer
-    case serverNotFound(name: String)
+    case serverNotFound
     case noLinks
     case noFiles
     case unsupportedFile(name: String)
@@ -233,7 +237,7 @@ enum ShortcutError: Error, CustomLocalizedStringResourceConvertible {
     var localizedStringResource: LocalizedStringResource {
         switch self {
         case .noServer: "No server configured. Add one in the extension settings in Safari."
-        case let .serverNotFound(name): "The server \(name) no longer exists. Choose another one in the shortcut."
+        case .serverNotFound: "The server chosen in the shortcut no longer exists. Choose another one."
         case .noLinks: "There is no link to send."
         case .noFiles: "There is no file to send."
         case let .unsupportedFile(name): "\(name) is not a torrent or metalink file."
@@ -242,11 +246,18 @@ enum ShortcutError: Error, CustomLocalizedStringResourceConvertible {
         }
     }
 
+    /// The system reports a local network that the app may not use as a missing connection, and cannot ask for the
+    /// access while the app is in the background.
+    static func message(for error: Error) -> String {
+        guard (error as? URLError)?.code == .notConnectedToInternet else { return error.localizedDescription }
+        return String(localized: "Could not connect to the server. Check your connection, then open Aria2 Integration and allow access to the local network.")
+    }
+
     static func wrapping<Value>(_ operation: () async throws -> Value) async throws -> Value {
         do {
             return try await operation()
         } catch {
-            throw ShortcutError.failed(message: error.localizedDescription)
+            throw ShortcutError.failed(message: ShortcutError.message(for: error))
         }
     }
 }
@@ -262,7 +273,7 @@ private extension IntentParameter<ServerEntity?> {
         }
         guard let choice else { return first }
         guard let server = servers.first(where: { $0.id == choice.id }) else {
-            throw ShortcutError.serverNotFound(name: choice.name)
+            throw ShortcutError.serverNotFound
         }
         return server
     }
@@ -270,15 +281,15 @@ private extension IntentParameter<ServerEntity?> {
 
 private extension Aria2Server {
     func send(_ payloads: [SharedPayload]) async throws {
-        let (remaining, error) = await add(payloads)
+        let (remaining, error) = await add(payloads, configuration: .shortTimeout)
         let sentCount = payloads.count - remaining.count
         if sentCount > 0 {
             WidgetCenter.shared.reloadAllTimelines()
         }
         if let error {
             throw sentCount > 0
-                ? ShortcutError.partlySent(count: sentCount, message: error.localizedDescription)
-                : ShortcutError.failed(message: error.localizedDescription)
+                ? ShortcutError.partlySent(count: sentCount, message: ShortcutError.message(for: error))
+                : ShortcutError.failed(message: ShortcutError.message(for: error))
         }
     }
 }

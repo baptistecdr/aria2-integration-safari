@@ -84,6 +84,38 @@
         }
       }
     },
+    "Could not connect to the server. Check your connection, then open Aria2 Integration and allow access to the local network." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion au serveur impossible. Vérifiez votre connexion, puis ouvrez Aria2 Integration et autorisez l'accès au réseau local."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法连接到服务器。请检查网络连接，然后打开 Aria2 Integration 并允许访问本地网络。"
+          }
+        }
+      }
+    },
+    "Deleted Server" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveur supprimé"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已删除的服务器"
+          }
+        }
+      }
+    },
     "Download Speed (Bytes per Second)" : {
       "localizations" : {
         "fr" : {
@@ -516,18 +548,18 @@
         }
       }
     },
-    "The server %@ no longer exists. Choose another one in the shortcut." : {
+    "The server chosen in the shortcut no longer exists. Choose another one." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le serveur %@ n'existe plus. Choisissez-en un autre dans le raccourci."
+            "value" : "Le serveur choisi dans le raccourci n'existe plus. Choisissez-en un autre."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "服务器 %@ 已不存在。请在快捷指令中选择其他服务器。"
+            "value" : "快捷指令中选择的服务器已不存在。请选择其他服务器。"
           }
         }
       }

@@ -29,7 +29,8 @@ public enum Aria2ServerError: LocalizedError, Equatable {
 }
 
 extension URLSessionConfiguration {
-    public static var downloadsSummary: URLSessionConfiguration {
+    /// Gives up quickly, for widgets and shortcuts: the system gives them little time.
+    public static var shortTimeout: URLSessionConfiguration {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 10
         return configuration
@@ -103,7 +104,7 @@ extension Aria2Server {
     ///   widgets are given little time to load.
     public func downloadsSummary(
         limit: Int,
-        configuration: URLSessionConfiguration = .downloadsSummary
+        configuration: URLSessionConfiguration = .shortTimeout
     ) async throws -> DownloadsSummary {
         let keys = AnyEncodable(DownloadResponse.keys)
         let response = try await client(configuration: configuration).multicall(params: [
