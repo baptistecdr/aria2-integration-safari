@@ -10,6 +10,7 @@ SEND DOWNLOADS
 • Add torrent and metalink files from your device
 
 FOLLOW AND CONTROL
+• Widget for the Home Screen, the Lock Screen and the Mac desktop
 • See active, waiting, paused, completed and failed downloads
 • Progress, speed, time remaining and connections for each download
 • Pause, resume, retry or remove a download

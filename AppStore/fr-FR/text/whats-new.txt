@@ -1,6 +1,6 @@
-Améliorations de l'accessibilité :
-- VoiceOver lit chaque bouton avec son action et le nom du fichier
-- Un message s'affiche quand un ajout, une pause, une suppression ou une purge échoue
-- La fenêtre indique quand le serveur est injoignable
-- La suppression d'un serveur demande une confirmation
-- Les noms de fichiers longs s'affichent en entier et la progression reste lisible
+- Nouveau widget : suivez vos téléchargements depuis l'écran d'accueil, l'écran verrouillé ou le bureau du Mac
+- Raccourcis et Siri : envoyez des liens et des fichiers, consultez, suspendez et reprenez vos téléchargements
+- Partagez plusieurs liens, torrents et metalinks à la fois, ou un texte qui contient des liens
+- L'extension de partage retient le dernier serveur utilisé
+- L'ajout de fichiers metalink fonctionne à nouveau, et davantage de liens torrent sont reconnus
+- Le widget, l'extension de partage et l'app sont aussi en français et en chinois

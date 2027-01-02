@@ -10,6 +10,7 @@ ENVOYER DES TÉLÉCHARGEMENTS
 • Ajoutez des fichiers torrent et metalink depuis votre appareil
 
 SUIVRE ET CONTRÔLER
+• Widget pour l'écran d'accueil, l'écran verrouillé et le bureau du Mac
 • Consultez les téléchargements actifs, en attente, en pause, terminés et en erreur
 • Progression, vitesse, temps restant et connexions pour chaque téléchargement
 • Mettez en pause, reprenez, relancez ou supprimez un téléchargement
