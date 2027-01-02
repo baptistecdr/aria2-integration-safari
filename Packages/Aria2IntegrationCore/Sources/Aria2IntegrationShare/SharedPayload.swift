@@ -1,27 +1,84 @@
 import Foundation
 import UniformTypeIdentifiers
 
-/// What the user shared to the extension.
-public enum SharedPayload: Equatable {
+/// A download the user shared to the extension.
+public enum SharedPayload: Hashable, Sendable {
     case uri(String)
     case torrent(Data, name: String)
+    case metalink(Data, name: String)
 
     public static let torrentTypeIdentifier = "org.bittorrent.torrent"
+    /// Declared by the apps, as the system has no type for these files.
+    public static let metalinkTypeIdentifier = "org.metalinker.metalink"
 
     public var displayText: String {
         switch self {
         case let .uri(uri): uri
-        case let .torrent(_, name): name
+        case let .torrent(_, name), let .metalink(_, name): name
         }
     }
 
-    public static func load(from items: [NSExtensionItem]) async -> SharedPayload? {
-        for provider in items.flatMap({ $0.attachments ?? [] }) {
+    /// Everything aria2 can download among the shared items, in order and without duplicates.
+    public static func load(from items: [NSExtensionItem]) async -> [SharedPayload] {
+        let providers = items.flatMap { $0.attachments ?? [] }
+        var payloads: [SharedPayload] = []
+        for provider in providers {
             if let payload = await load(from: provider) {
-                return payload
+                payloads.append(payload)
             }
         }
-        return nil
+        // An app that shares a link often adds a text about it: read the texts only when they are all there is.
+        if payloads.isEmpty {
+            for provider in providers {
+                payloads += extractLinks(from: await loadText(from: provider) ?? "").map(SharedPayload.uri)
+            }
+        }
+        var seen: Set<SharedPayload> = []
+        return payloads.filter { seen.insert($0).inserted }
+    }
+
+    /// Same rules as `extractLinks` in src/domain/capture-rules.ts.
+    static func extractLinks(from text: String) -> [String] {
+        let links = #/\b(?:(?:https?|s?ftp)://|magnet:\?)[^\s<>"]+/#.ignoresCase().wordBoundaryKind(.simple)
+        return text.matches(of: links).map { match in
+            let link = match.output
+            // A closing parenthesis belongs to the link only when the link also has an opening one.
+            let punctuation = link.contains("(") ? ".,;:!?'»]" : ".,;:!?'»])"
+            guard let end = link.lastIndex(where: { !punctuation.contains($0) }) else { return String(link) }
+            return String(link[...end])
+        }
+    }
+
+    /// The files whose content is sent to aria2.
+    private enum FileKind: CaseIterable {
+        case torrent, metalink
+
+        var typeIdentifier: String {
+            switch self {
+            case .torrent: torrentTypeIdentifier
+            case .metalink: metalinkTypeIdentifier
+            }
+        }
+
+        private var extensions: [String] {
+            switch self {
+            case .torrent: ["torrent"]
+            case .metalink: ["metalink", "meta4"]
+            }
+        }
+
+        init?(fileName: String?) {
+            let fileExtension = (fileName as NSString?)?.pathExtension.lowercased() ?? ""
+            guard let kind = Self.allCases.first(where: { $0.extensions.contains(fileExtension) }) else { return nil }
+            self = kind
+        }
+
+        func payload(_ data: Data, name: String?) -> SharedPayload {
+            switch self {
+            case .torrent: .torrent(data, name: name ?? "file.torrent")
+            case .metalink: .metalink(data, name: name ?? "file.metalink")
+            }
+        }
     }
 
     private static func load(from provider: NSItemProvider) async -> SharedPayload? {
@@ -33,14 +90,14 @@ public enum SharedPayload: Equatable {
         }
 
         let suggestedName = provider.suggestedName
-        let isTorrent = provider.hasItemConformingToTypeIdentifier(torrentTypeIdentifier)
-            || suggestedName?.lowercased().hasSuffix(".torrent") == true
-        if isTorrent, let data = await loadData(from: provider) {
-            return .torrent(data, name: suggestedName ?? sharedFileURL?.lastPathComponent ?? "file.torrent")
+        let typedKind = FileKind.allCases.first { provider.hasItemConformingToTypeIdentifier($0.typeIdentifier) }
+        if let kind = typedKind ?? FileKind(fileName: suggestedName),
+           let data = await loadData(from: provider, typeIdentifier: typedKind?.typeIdentifier ?? UTType.data.identifier) {
+            return kind.payload(data, name: suggestedName ?? sharedFileURL?.lastPathComponent)
         }
 
         if let sharedFileURL {
-            return readTorrentFile(at: sharedFileURL)
+            return readFile(at: sharedFileURL)
         }
         return nil
     }
@@ -67,22 +124,39 @@ public enum SharedPayload: Equatable {
         }
     }
 
-    private static func loadData(from provider: NSItemProvider) async -> Data? {
-        let typeIdentifier = provider.hasItemConformingToTypeIdentifier(torrentTypeIdentifier)
-            ? torrentTypeIdentifier
-            : UTType.data.identifier
-        return await withCheckedContinuation { continuation in
+    /// Depending on the sharing app, the text comes back as an object, as the item itself or as its data.
+    private static func loadText(from provider: NSItemProvider) async -> String? {
+        guard provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) else { return nil }
+        if provider.canLoadObject(ofClass: NSString.self) {
+            let text: String? = await withCheckedContinuation { continuation in
+                _ = provider.loadObject(ofClass: NSString.self) { object, _ in
+                    continuation.resume(returning: object as? String)
+                }
+            }
+            if let text { return text }
+        }
+
+        switch try? await provider.loadItem(forTypeIdentifier: UTType.plainText.identifier) {
+        case let string as String: return string
+        case let attributedString as NSAttributedString: return attributedString.string
+        case let data as Data: return String(data: data, encoding: .utf8)
+        default: return nil
+        }
+    }
+
+    private static func loadData(from provider: NSItemProvider, typeIdentifier: String) async -> Data? {
+        await withCheckedContinuation { continuation in
             _ = provider.loadDataRepresentation(forTypeIdentifier: typeIdentifier) { data, _ in
                 continuation.resume(returning: data)
             }
         }
     }
 
-    private static func readTorrentFile(at url: URL) -> SharedPayload? {
-        guard url.pathExtension.lowercased() == "torrent" else { return nil }
+    private static func readFile(at url: URL) -> SharedPayload? {
+        guard let kind = FileKind(fileName: url.lastPathComponent) else { return nil }
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
         guard let data = try? Data(contentsOf: url) else { return nil }
-        return .torrent(data, name: url.lastPathComponent)
+        return kind.payload(data, name: url.lastPathComponent)
     }
 }

@@ -15,7 +15,9 @@ final class ShareModel: ObservableObject {
     }
 
     @Published private(set) var state: State = .loading
-    @Published private(set) var payload: SharedPayload?
+    /// The downloads left to send.
+    @Published private(set) var payloads: [SharedPayload] = []
+    @Published private(set) var sentCount = 0
     @Published var selectedServerID: String?
     let servers: [Aria2Server]
 
@@ -26,7 +28,8 @@ final class ShareModel: ObservableObject {
         self.extensionItems = extensionItems
         self.onFinish = onFinish
         servers = OptionsStore.servers()
-        selectedServerID = servers.first?.id
+        let lastServerID = OptionsStore.lastServerID()
+        selectedServerID = (servers.first { $0.id == lastServerID } ?? servers.first)?.id
     }
 
     func load() async {
@@ -34,32 +37,34 @@ final class ShareModel: ObservableObject {
             state = .noServers
             return
         }
-        payload = await SharedPayload.load(from: extensionItems)
-        state = payload == nil ? .unsupported : .ready
+        payloads = await SharedPayload.load(from: extensionItems)
+        state = payloads.isEmpty ? .unsupported : .ready
     }
 
     /// Only from `.ready` or `.failed`, so a double tap queued before `.sending` is published adds nothing twice.
     var canSend: Bool {
         switch state {
-        case .ready, .failed: payload != nil && servers.contains { $0.id == selectedServerID }
+        case .ready, .failed: !payloads.isEmpty && servers.contains { $0.id == selectedServerID }
         default: false
         }
     }
 
     func send() async {
-        guard canSend, let payload, let server = servers.first(where: { $0.id == selectedServerID }) else { return }
+        guard canSend, let server = servers.first(where: { $0.id == selectedServerID }) else { return }
         state = .sending
-        do {
-            switch payload {
-            case let .uri(uri): try await server.addUri(uri)
-            case let .torrent(data, _): try await server.addTorrent(data)
-            }
-            state = .sent
-            try? await Task.sleep(nanoseconds: 800_000_000)
-            onFinish()
-        } catch {
-            state = .failed(error.localizedDescription)
+        let (remaining, error) = await server.add(payloads)
+        if remaining.count < payloads.count {
+            OptionsStore.save(lastServerID: server.id)
         }
+        sentCount += payloads.count - remaining.count
+        payloads = remaining
+        if let error {
+            state = .failed(error.localizedDescription)
+            return
+        }
+        state = .sent
+        try? await Task.sleep(nanoseconds: 800_000_000)
+        onFinish()
     }
 
     func cancel() {
@@ -124,7 +129,7 @@ struct ShareView: View {
         case .unsupported:
             message("Nothing to send",
                     systemImage: "link.badge.plus",
-                    detail: "Share a link, a magnet link or a .torrent file.")
+                    detail: "Share links, magnet links, or torrent and metalink files.")
         case .sent:
             message("Sent", systemImage: "checkmark.circle.fill", detail: nil)
         case .ready, .sending, .failed:
@@ -134,10 +139,15 @@ struct ShareView: View {
 
     private var form: some View {
         Form {
-            Section("Download") {
-                Text(model.payload?.displayText ?? "")
-                    .lineLimit(4)
-                    .textSelection(.enabled)
+            // Above the downloads, as their list can be long.
+            if case let .failed(error) = model.state {
+                Section {
+                    Label(error, systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.red)
+                    if model.sentCount > 0 {
+                        Text("Already sent: \(model.sentCount). Only the downloads below are left to send.")
+                    }
+                }
             }
             Section("Server") {
                 Picker("Server", selection: $model.selectedServerID) {
@@ -148,10 +158,11 @@ struct ShareView: View {
                 .pickerStyle(.inline)
                 .labelsHidden()
             }
-            if case let .failed(error) = model.state {
-                Section {
-                    Label(error, systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.red)
+            Section(model.payloads.count > 1 ? "Downloads (\(model.payloads.count))" : "Download") {
+                ForEach(model.payloads, id: \.self) { payload in
+                    Text(payload.displayText)
+                        .lineLimit(model.payloads.count > 1 ? 2 : 4)
+                        .textSelection(.enabled)
                 }
             }
         }

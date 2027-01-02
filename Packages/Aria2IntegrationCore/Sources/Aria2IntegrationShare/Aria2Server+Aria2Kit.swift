@@ -51,6 +51,43 @@ extension Aria2Server {
         ], configuration: configuration)
     }
 
+    /// - Parameter configuration: overrides the URL session configuration (used by tests to stub the network).
+    public func addMetalink(_ metalink: Data, configuration: URLSessionConfiguration? = nil) async throws {
+        // Unlike addTorrent, addMetalink takes no list of URIs.
+        try await call(.addMetalink, params: [
+            AnyEncodable(metalink.base64EncodedString()),
+            AnyEncodable(rpcParameters),
+        ], configuration: configuration)
+    }
+
+    /// Adds the downloads one by one, and returns the ones left to send with the reason, so that a retry adds nothing twice.
+    ///
+    /// A download refused by aria2 doesn't prevent the next ones from being added, but any other error does: it
+    /// would be the same for all of them.
+    /// - Parameter configuration: overrides the URL session configuration (used by tests to stub the network).
+    public func add(
+        _ payloads: [SharedPayload],
+        configuration: URLSessionConfiguration? = nil
+    ) async -> (remaining: [SharedPayload], error: Error?) {
+        var remaining: [SharedPayload] = []
+        var firstError: Error?
+        for (index, payload) in payloads.enumerated() {
+            do {
+                switch payload {
+                case let .uri(uri): try await addUri(uri, configuration: configuration)
+                case let .torrent(data, _): try await addTorrent(data, configuration: configuration)
+                case let .metalink(data, _): try await addMetalink(data, configuration: configuration)
+                }
+            } catch let error as Aria2RPCError {
+                remaining.append(payload)
+                firstError = firstError ?? error
+            } catch {
+                return (remaining + payloads[index...], error)
+            }
+        }
+        return (remaining, firstError)
+    }
+
     /// The speeds, and at most `limit` unfinished downloads, read in a single request.
     /// - Parameter configuration: overrides the URL session configuration, which gives up quickly by default as
     ///   widgets are given little time to load.

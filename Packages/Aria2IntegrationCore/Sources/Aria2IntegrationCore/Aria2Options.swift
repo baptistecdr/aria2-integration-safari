@@ -68,6 +68,7 @@ public struct Aria2Server: Decodable, Identifiable, Hashable {
 /// Reads and writes the extension options (serialized by `ExtensionOptions.serialize`) in the App Group.
 public enum OptionsStore {
     static let optionsKey = "options"
+    static let lastServerIDKey = "lastServerID"
 
     private struct StoredOptions: Decodable {
         let servers: [String: Aria2Server]
@@ -97,5 +98,14 @@ public enum OptionsStore {
             case .orderedSame: $0.uuid < $1.uuid
             }
         }
+    }
+
+    /// The server of the last download sent from the Share Extension, which may have been deleted since.
+    public static func lastServerID(in defaults: UserDefaults? = AppGroup.defaults) -> String? {
+        defaults?.string(forKey: lastServerIDKey)
+    }
+
+    public static func save(lastServerID: String, in defaults: UserDefaults? = AppGroup.defaults) {
+        defaults?.set(lastServerID, forKey: lastServerIDKey)
     }
 }

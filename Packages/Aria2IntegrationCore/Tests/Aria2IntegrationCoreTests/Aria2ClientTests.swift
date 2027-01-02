@@ -16,8 +16,9 @@ final class StubURLProtocol: URLProtocol {
     private static var responses: [String: Response] = [:]
     private static var requests: [String: [(request: URLRequest, body: Data)]] = [:]
 
-    static func register(_ response: Response, for host: String) {
-        lock.withLock { responses[host] = response }
+    /// - Parameter method: answers only this JSON-RPC method, instead of all of them.
+    static func register(_ response: Response, for host: String, method: String = "") {
+        lock.withLock { responses[host + method] = response }
     }
 
     static func requests(for host: String) -> [(request: URLRequest, body: Data)] {
@@ -39,7 +40,8 @@ final class StubURLProtocol: URLProtocol {
         let body = request.httpBody ?? Self.read(request.httpBodyStream)
         let response = Self.lock.withLock {
             Self.requests[host, default: []].append((request, body))
-            return Self.responses[host]
+            let method = (try? JSONSerialization.jsonObject(with: body) as? [String: Any])?["method"] as? String ?? ""
+            return Self.responses[host + method] ?? Self.responses[host]
         }
 
         switch response {
@@ -140,6 +142,70 @@ struct Aria2ClientTests {
         #expect(request.params[0] as? String == torrent.base64EncodedString())
         #expect((request.params[1] as? [Any])?.isEmpty == true)
         #expect(request.params[2] as? [String: String] == ["dir": "/torrents"])
+    }
+
+    @Test("addMetalink sends the metalink in base64, then the RPC parameters")
+    func addMetalink() async throws {
+        let server = server(rpcParameters: ["dir": "/metalinks"])
+        StubURLProtocol.register(.json(Self.success), for: server.host)
+        let metalink = Data("<metalink/>".utf8)
+
+        try await server.addMetalink(metalink, configuration: StubURLProtocol.configuration())
+
+        let request = try sentRequest(to: server)
+        #expect(request.method == "aria2.addMetalink")
+        #expect(request.params.count == 2)
+        #expect(request.params[0] as? String == metalink.base64EncodedString())
+        #expect(request.params[1] as? [String: String] == ["dir": "/metalinks"])
+    }
+
+    private static let payloads: [SharedPayload] = [
+        .uri("https://example.com/a.zip"), .torrent(Data("t".utf8), name: "b.torrent"), .metalink(Data("m".utf8), name: "c.meta4"),
+    ]
+
+    private func sentMethods(to server: Aria2Server) throws -> [String?] {
+        try StubURLProtocol.requests(for: server.host).map {
+            try (JSONSerialization.jsonObject(with: $0.body) as? [String: Any])?["method"] as? String
+        }
+    }
+
+    @Test("Adds several downloads in order")
+    func addSeveral() async throws {
+        let server = server()
+        StubURLProtocol.register(.json(Self.success), for: server.host)
+
+        let (remaining, error) = await server.add(Self.payloads, configuration: StubURLProtocol.configuration())
+
+        #expect(remaining.isEmpty)
+        #expect(error == nil)
+        #expect(try sentMethods(to: server) == ["aria2.addUri", "aria2.addTorrent", "aria2.addMetalink"])
+    }
+
+    @Test("Adds the other downloads when aria2 refuses one, and returns the refused one")
+    func addSeveralWithRefusal() async throws {
+        let server = server()
+        StubURLProtocol.register(.json(Self.success), for: server.host)
+        StubURLProtocol.register(.json(#"{"jsonrpc":"2.0","id":"1","error":{"code":1,"message":"Bad torrent"}}"#),
+                                 for: server.host, method: "aria2.addTorrent")
+
+        let (remaining, error) = await server.add(Self.payloads, configuration: StubURLProtocol.configuration())
+
+        #expect(remaining == [Self.payloads[1]])
+        #expect(error as? Aria2RPCError == Aria2RPCError(code: 1, message: "Bad torrent"))
+        #expect(try sentMethods(to: server).count == 3)
+    }
+
+    @Test("Stops at the first download when the server cannot be reached, and returns the ones not added")
+    func addSeveralUnreachable() async throws {
+        let server = server()
+        StubURLProtocol.register(.json(Self.success), for: server.host)
+        StubURLProtocol.register(.failure(.networkConnectionLost), for: server.host, method: "aria2.addTorrent")
+
+        let (remaining, error) = await server.add(Self.payloads, configuration: StubURLProtocol.configuration())
+
+        #expect(remaining == Array(Self.payloads[1...]))
+        #expect((error as? URLError)?.code == .networkConnectionLost)
+        #expect(try sentMethods(to: server) == ["aria2.addUri", "aria2.addTorrent"])
     }
 
     @Test("Throws the aria2 error returned in the JSON-RPC body")

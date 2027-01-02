@@ -17,6 +17,22 @@
         }
       }
     },
+    "Already sent: %lld. Only the downloads below are left to send." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déjà envoyés : %lld. Il ne reste à envoyer que les téléchargements ci-dessous."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已发送：%lld。仅剩下方的下载尚未发送。"
+          }
+        }
+      }
+    },
     "Aria2 Integration" : {
       "shouldTranslate" : false
     },
@@ -48,6 +64,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "下载"
+          }
+        }
+      }
+    },
+    "Downloads (%lld)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargements (%lld)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载（%lld）"
           }
         }
       }
@@ -132,18 +164,18 @@
         }
       }
     },
-    "Share a link, a magnet link or a .torrent file." : {
+    "Share links, magnet links, or torrent and metalink files." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partagez un lien, un lien magnet ou un fichier .torrent."
+            "value" : "Partagez des liens, des liens magnet ou des fichiers torrent et metalink."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请分享链接、磁力链接或 .torrent 文件。"
+            "value" : "请分享链接、磁力链接，或 torrent 和 metalink 文件。"
           }
         }
       }
