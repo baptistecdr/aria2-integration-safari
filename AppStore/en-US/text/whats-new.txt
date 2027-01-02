@@ -1,6 +1,6 @@
-Accessibility improvements:
-- VoiceOver now reads every button by its action and file name
-- Messages when adding, pausing, deleting or purging fails
-- The popup says when the server can't be reached
-- Deleting a server asks for confirmation
-- Long file names are shown in full and progress stays readable
+- New widget: follow your downloads from the Home Screen, the Lock Screen or the Mac desktop
+- Shortcuts and Siri: send links and files, check, pause and resume your downloads
+- Share several links, torrents and metalinks at once, or a text that contains links
+- The share extension remembers the last server used
+- Adding metalink files works again, and more torrent links are recognized
+- The widget, the share extension and the app are now in French and Chinese too

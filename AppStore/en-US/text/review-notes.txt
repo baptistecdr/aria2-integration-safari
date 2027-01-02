@@ -16,6 +16,8 @@ Then try the features:
 - Open the extension from Safari, tap Add, paste a link to a file and confirm. The download appears in the list, with its progress and speed.
 - Pause, resume or delete it with its buttons. Purge clears the finished downloads from the list.
 - In any app, share a link or a .torrent file, choose Aria2 Integration, then Send.
+- Open the app once and allow access to the local network, then add the Aria2 Integration widget to the Home Screen, or to the desktop of the Mac: it shows the downloads of the server.
+- In the Shortcuts app, search for Aria2 to find the five actions: send links, send files, get the status, pause and resume.
 - On the Mac only, right-click a link in Safari and choose Download with Aria2.
 Permissions: access to websites (reads the link chosen by the user, and the cookies of its site so that downloads that need a session work), and local network (reaches the user's server).
 
@@ -23,7 +25,7 @@ Permissions: access to websites (reads the link chosen by the user, and the cook
 None from us or third parties. The app only connects to the Aria2 servers that the user adds, and to the site of a torrent link to read the torrent file. Links, and the cookies needed to download them, are only sent to the server chosen by the user. There is no server of ours, analytics, ads, authentication, payment or AI service.
 
 4. REGIONS
-The app works the same in all regions. The extension is available in English, French and Chinese.
+The app works the same in all regions. It is available in English, French and Chinese.
 
 5. REGULATED INDUSTRY AND THIRD-PARTY MATERIAL
 Not applicable. The app contains no protected third-party material. It offers no files, links, catalog or search: the user provides every link and file.
