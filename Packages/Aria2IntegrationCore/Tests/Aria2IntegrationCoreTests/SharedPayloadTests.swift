@@ -164,6 +164,20 @@ struct SharedPayloadTests {
         #expect(await SharedPayload.load(from: [item(text, linkProvider("https://example.com/a.zip"))]) == [.uri("https://example.com/a.zip")])
     }
 
+    @Test("Reads the links of a text without duplicates")
+    func payloadsInText() {
+        #expect(SharedPayload.payloads(inText: "https://a.test/1\nhttps://a.test/2 https://a.test/1") == [.uri("https://a.test/1"), .uri("https://a.test/2")])
+        #expect(SharedPayload.payloads(inText: "no link").isEmpty)
+    }
+
+    @Test("Recognizes a file by its type, or else by its name")
+    func fileData() {
+        #expect(SharedPayload(data: torrentData, fileName: "a.torrent") == .torrent(torrentData, name: "a.torrent"))
+        #expect(SharedPayload(data: metalinkData, fileName: "a.meta4", typeIdentifier: "public.data") == .metalink(metalinkData, name: "a.meta4"))
+        #expect(SharedPayload(data: torrentData, fileName: "a", typeIdentifier: SharedPayload.torrentTypeIdentifier) == .torrent(torrentData, name: "a"))
+        #expect(SharedPayload(data: torrentData, fileName: "a.txt") == nil)
+    }
+
     /// Same cases as `extractLinks` in test/domain/capture-rules.spec.ts.
     @Test("Leaves out the punctuation around a link", arguments: [
         ("See https://example.com/a.zip.", ["https://example.com/a.zip"]),

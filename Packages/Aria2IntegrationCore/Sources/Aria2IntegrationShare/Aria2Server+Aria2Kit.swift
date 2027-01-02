@@ -88,6 +88,16 @@ extension Aria2Server {
         return (remaining, firstError)
     }
 
+    /// - Parameter configuration: overrides the URL session configuration (used by tests to stub the network).
+    public func pauseAll(configuration: URLSessionConfiguration? = nil) async throws {
+        try await call(.pauseAll, params: [], configuration: configuration)
+    }
+
+    /// - Parameter configuration: overrides the URL session configuration (used by tests to stub the network).
+    public func unpauseAll(configuration: URLSessionConfiguration? = nil) async throws {
+        try await call(.unpauseAll, params: [], configuration: configuration)
+    }
+
     /// The speeds, and at most `limit` unfinished downloads, read in a single request.
     /// - Parameter configuration: overrides the URL session configuration, which gives up quickly by default as
     ///   widgets are given little time to load.

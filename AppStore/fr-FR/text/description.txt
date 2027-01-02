@@ -5,6 +5,7 @@ Faites un clic droit sur un lien, partagez un lien ou un fichier torrent depuis 
 ENVOYER DES TÉLÉCHARGEMENTS
 • « Télécharger avec Aria2 » dans le menu contextuel des liens et du texte sélectionné (seulement sur macOS)
 • Extension de partage : envoyez des liens, des liens magnet et des fichiers torrent et metalink à Aria2 depuis n'importe quelle app
+• Raccourcis et Siri : envoyez des liens et des fichiers, consultez, suspendez et reprenez les téléchargements
 • Ajoutez des liens et des liens magnet depuis la fenêtre de l'extension
 • Ajoutez des fichiers torrent et metalink depuis votre appareil
 

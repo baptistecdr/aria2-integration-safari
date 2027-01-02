@@ -5,6 +5,7 @@ Right-click a link, share a link or a torrent file from any app, or paste links 
 SEND DOWNLOADS
 • "Download with Aria2" in the context menu of links and selected text (macOS only)
 • Share extension: send links, magnet links, torrent and metalink files to Aria2 from any app
+• Shortcuts and Siri: send links and files, check, pause and resume downloads
 • Add links and magnet links from the popup
 • Add torrent and metalink files from your device
 

@@ -159,6 +159,18 @@ struct Aria2ClientTests {
         #expect(request.params[1] as? [String: String] == ["dir": "/metalinks"])
     }
 
+    @Test("Pauses and resumes all the downloads")
+    func pauseAndResume() async throws {
+        let server = server(secret: "s3cr3t")
+        StubURLProtocol.register(.json(#"{"jsonrpc":"2.0","id":"1","result":"OK"}"#), for: server.host)
+
+        try await server.pauseAll(configuration: StubURLProtocol.configuration())
+        #expect(try sentRequest(to: server).params as? [String] == ["token:s3cr3t"])
+        try await server.unpauseAll(configuration: StubURLProtocol.configuration())
+
+        #expect(try sentMethods(to: server) == ["aria2.pauseAll", "aria2.unpauseAll"])
+    }
+
     private static let payloads: [SharedPayload] = [
         .uri("https://example.com/a.zip"), .torrent(Data("t".utf8), name: "b.torrent"), .metalink(Data("m".utf8), name: "c.meta4"),
     ]
